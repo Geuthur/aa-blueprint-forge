@@ -34,6 +34,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+- [FIX] Tests against the Alliance Auth 6 pre-release: the extra `tests-allianceauth-development` no longer installs `allianceauth-discordbot` and `aa-discordnotify`, as in aa-example. Both require `allianceauth<6`, so pip installed discordbot 0.5.3 without `aadiscordbot.tasks.send_message`; the Discord tests that need them are skipped instead of failing
+
 ## [2.0.0] - 2026-11-24
 
 > [!IMPORTANT]
