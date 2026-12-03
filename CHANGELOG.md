@@ -37,6 +37,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Frontend: aa-geuthur-react 2.0.0
+
 ## [2.0.0] - 2026-11-24
 
 > [!IMPORTANT]
