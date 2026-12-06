@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "blueprint-forge/\n"
 "POT-Creation-Date: 2026-11-24 10:33+0100\n"
-"PO-Revision-Date: 2026-11-23 12:03+0000\n"
+"PO-Revision-Date: 2026-12-06 08:26+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: German <https://weblate.geuthur.de/projects/allianceauth/aa-"
 "blueprint-forge/de/>\n"
@@ -66,7 +66,7 @@ msgid "Administration permission required."
 msgstr "Verwaltungsberechtigung erforderlich."
 
 msgid "Owner not found."
-msgstr ""
+msgstr "Eigentümer nicht gefunden."
 
 msgid "Superuser permission required."
 msgstr "Superuser-Berechtigung erforderlich."
@@ -79,6 +79,8 @@ msgstr ""
 #, python-brace-format
 msgid "Owner {owner_name} and all associated data deleted successfully."
 msgstr ""
+"Eigentümer {owner_name} und alle zugehörigen Daten wurden erfolgreich "
+"gelöscht."
 
 msgid "Queued Update All Characters"
 msgstr "Aktualisierung aller Charaktere eingereiht"
@@ -148,7 +150,7 @@ msgstr ""
 "Ein oder mehrere ausgewählte BPOs werden von diesem Shop nicht angeboten."
 
 msgid "Order not found."
-msgstr ""
+msgstr "Bestellung nicht gefunden."
 
 #, python-brace-format
 msgid "Invalid status. Must be one of: {valid_statuses}"
@@ -766,16 +768,17 @@ msgstr "NPC-Corporations können nicht zu Blueprint Forge hinzugefügt werden"
 
 #, python-brace-format
 msgid "{character_name} is not linked to your account"
-msgstr ""
+msgstr "{character_name} ist nicht mit Ihrem Konto verknüpft"
 
 #, python-brace-format
 msgid ""
 "{corporation_name} has been added with {character_name} as sync character."
 msgstr ""
+"{corporation_name} wurde mit {character_name} als Sync-Charakter hinzugefügt."
 
 #, python-brace-format
 msgid "{character_name} has been added as personal owner."
-msgstr ""
+msgstr "{character_name} wurde als persönlicher Eigentümer hinzugefügt."
 
 #, python-brace-format
 #~ msgid "{character.character_name} is not linked to your account"
