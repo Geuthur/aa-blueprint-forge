@@ -60,6 +60,8 @@ when the request is ready for review.
 
 This app supports full translation, with all translations managed on my [Weblate] instance. If you would like to contribute or improve an existing translation, please feel free to register and get started.
 
+The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The texts of the shared components live in the namespace `aa-geuthur-react`; the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react) bundles them and registers them with i18next itself, so the app neither copies nor loads them. Both are translated on Weblate, the package in its own component. Only `en` is maintained by the scanner (`make react-translations`). The other language files hold only real translations, as Weblate writes them; keys that are not translated are missing and fall back to English at runtime.
+
 ## Development<a name="development"></a>
 
 ### Licence<a name="licence"></a>
