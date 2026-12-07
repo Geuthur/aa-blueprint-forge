@@ -88,6 +88,13 @@ if "bpforge" in INSTALLED_APPS:
         "task": "bpforge.tasks.update_all_blueprints",
         "schedule": 600,  # every 10 minutes
     }
+
+# Skip if you already have it
+if "eve_sde" in INSTALLED_APPS:
+    CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
+        "task": "eve_sde.tasks.check_for_sde_updates",
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
+    }
 ```
 
 ### 4. Migrate, load the SDE and collect static files
@@ -101,7 +108,7 @@ python manage.py collectstatic --noinput
 
 ### 5. Restart Alliance Auth
 
-Restart your supervisor services (or containers) so the workers pick up the new task.
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
 
 ### 6. Give permissions and add characters
 
