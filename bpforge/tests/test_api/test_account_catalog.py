@@ -138,6 +138,35 @@ class TestAccountCatalog(AuthTestCase):
             )
         self.assertIsNone(catalog[self.corp_owner.id]["account_id"])
 
+    def test_list_public_shops_should_not_reveal_a_private_main(self):
+        # Test Data
+        self._enable_grouping()
+        self.main_owner.is_public = False
+        self.main_owner.save()
+        third_ownership = add_character_to_user(
+            user=self.seller, character=EveCharacterFactory(), is_main=False
+        )
+        third_owner = OwnerFactory(user=self.seller, character=third_ownership)
+        first = min(
+            (self.alt_owner.character.character, third_ownership.character),
+            key=lambda c: c.character_id,
+        )
+        main = self.seller.profile.main_character
+
+        # Test Action
+        catalog = self._catalog()
+
+        # Expected Result
+        self.assertNotIn(self.main_owner.id, catalog)
+        for owner in (self.alt_owner, third_owner):
+            self.assertEqual(catalog[owner.id]["account_name"], first.character_name)
+            self.assertEqual(
+                catalog[owner.id]["account_character_id"], first.character_id
+            )
+            self.assertNotEqual(
+                catalog[owner.id]["account_character_id"], main.character_id
+            )
+
     def test_list_account_blueprints_should_return_blueprints_of_all_characters(self):
         # Test Data
         self._enable_grouping()

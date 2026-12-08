@@ -43,7 +43,6 @@ class ApiEndpoints:
                 .select_related(
                     "character__character",
                     "corporation",
-                    "user__profile__main_character",
                 )
                 .annotate(
                     blueprint_count=Count("bpforge_blueprints", distinct=True),
@@ -72,7 +71,7 @@ class ApiEndpoints:
                 ).values_list("id", flat=True)
             )
 
-            grouping_user_ids = _grouping_user_ids()
+            account_names = _account_names(owners)
 
             result: list[schema.OwnerPublicSchema] = []
             for owner in owners:
@@ -128,7 +127,7 @@ class ApiEndpoints:
                         bpo_count=effective_bpo,
                         bpc_count=effective_bpc,
                         has_errors=(owner.id in error_owner_ids),
-                        **_account_fields(owner, grouping_user_ids),
+                        **_account_fields(owner, account_names),
                     )
                 )
 
@@ -250,17 +249,46 @@ def _grouped_character_owners():
     )
 
 
-def _account_fields(owner: Owner, grouping_user_ids: set[int]) -> dict:
+def _account_fields(owner: Owner, account_names: dict[int, tuple[str, int]]) -> dict:
     """Account of a public character owner whose user combines the catalogs."""
-    if (
-        owner.corporation_id
-        or not owner.character_id
-        or owner.user_id not in grouping_user_ids
-    ):
+    if owner.corporation_id or owner.user_id not in account_names:
         return {}
-    main = getattr(getattr(owner.user, "profile", None), "main_character", None)
+    name, character_id = account_names[owner.user_id]
     return {
         "account_id": owner.user_id,
-        "account_name": main.character_name if main else owner.user.username,
-        "account_character_id": main.character_id if main else None,
+        "account_name": name,
+        "account_character_id": character_id,
     }
+
+
+def _account_names(owners) -> dict[int, tuple[str, int]]:
+    """
+    Name and character ID of each combined account.
+
+    Only public characters are shown: the main when it is public itself,
+    otherwise the first public character, so a private main is not revealed.
+    """
+    grouping_user_ids = _grouping_user_ids()
+    public_chars: dict[int, list] = {}
+    for owner in owners:
+        if (
+            owner.user_id in grouping_user_ids
+            and owner.character_id
+            and not (owner.corporation_id)
+        ):
+            public_chars.setdefault(owner.user_id, []).append(owner.character.character)
+
+    result = {}
+    for user_id, characters in public_chars.items():
+        characters.sort(key=lambda c: c.character_id)
+        main = characters[0]
+        main_id = (
+            Owner.objects.filter(user_id=user_id)
+            .values_list("user__profile__main_character__character_id", flat=True)
+            .first()
+        )
+        for character in characters:
+            if character.character_id == main_id:
+                main = character
+        result[user_id] = (main.character_name, main.character_id)
+    return result
