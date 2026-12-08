@@ -28,6 +28,7 @@ Section Order:
 
 ### Changed
 
+- README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
 - [CHANGE] The model graph `aa-blueprint-forge-models.png` shows the current models (order history, copied blueprint values); it was still on the state of 1.1.0.
 - [CHANGE] `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. Permissions and behaviour are unchanged.
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release

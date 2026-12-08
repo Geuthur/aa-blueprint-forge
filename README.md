@@ -1,119 +1,128 @@
-# AA Blueprint Forge<a name="aa-blueprint-forge"></a>
+<div align="center">
 
-A Blueprint Forge App for Alliance Auth
+# 🔨 AA Blueprint Forge
+
+**A blueprint catalog and copy order system for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+Offer your Blueprint Originals and Copies to your alliance, and let members order them with a shopping cart.
+
+[![Release](https://img.shields.io/pypi/v/aa-blueprint-forge?label=release)](https://pypi.org/project/aa-blueprint-forge/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-blueprint-forge)](https://pypi.org/project/aa-blueprint-forge/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-blueprint-forge.svg?label=django)](https://pypi.org/project/aa-blueprint-forge/)
+[![License](https://img.shields.io/github/license/geuthur/aa-blueprint-forge)](LICENSE)
+<br>
+[![Checks](https://github.com/Geuthur/aa-blueprint-forge/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-blueprint-forge/actions/workflows/autotester.yml)
+[![codecov](https://codecov.io/gh/Geuthur/aa-blueprint-forge/graph/badge.svg)](https://codecov.io/gh/Geuthur/aa-blueprint-forge)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-blueprint-forge/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-blueprint-forge/master)
+[![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-blueprint-forge/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
+
+[Features](#-features) · [Screenshots](#-screenshots) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
+
+![Overview](https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/overview.png)
+
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=1 -->
+## ✨ Features
 
-- [AA Blueprint Forge](#aa-blueprint-forge)
-  - [Features](#features)
-  - [Screenshots](#screenshots)
-  - [Installation](#installation)
-    - [Step 1 - Install the Package](#step-1---install-the-package)
-    - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-    - [Step 3 - Add the Scheduled Tasks](#step-3---add-the-scheduled-tasks)
-    - [Step 3.1 - (Optional) Add own Logger File](#step-31---optional-add-own-logger-file)
-    - [Step 4 - Migrate & Preload EVE SDE Data](#step-4---migrate--preload-eve-sde-data)
-    - [Step 4.1 - Migrate App and collect static](#step-41---migrate-app-and-collect-static)
-    - [Step 5 - Setting up Permissions](#step-5---setting-up-permissions)
-    - [Step 6 - (Optional) Setting up Compatibilies](#step-6---optional-setting-up-compatibilies)
-  - [Frontend](#frontend)
-  - [Translations](#translations)
-  - [Contributing](#contributing)
+|     | Area               | What you get                                                                                                                                                      |
+| :-: | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📚  | **Catalog**        | Browse the public blueprints of characters and corporations, search them globally and filter by type (BPO / BPC), group and location                              |
+| 🛒  | **Orders**         | Put blueprints of several shops into one cart, set runs and copies per item and add a note. Orders go through Pending, Accepted, Delivered, Declined or Cancelled |
+| 🧰  | **My Blueprints**  | Your own and your corporation's blueprints with ME, TE, runs and location, with summary cards for BPOs and BPCs                                                   |
+| 🏪  | **Shops**          | Per character and corporation: public or private, offer all blueprints, only BPOs or only BPCs, optionally only selected BPOs                                     |
+| 🔔  | **Notifications**  | New orders and status changes reach the shop owner, the buyer and the configured groups, with a link to the order                                                 |
+| 🛡️  | **Administration** | All shops and their blueprints, global notification groups and manual update tasks (for users with `full_access`)                                                 |
 
-<!-- mdformat-toc end -->
+**Everywhere**
 
-## Features<a name="features"></a>
+- 🔄 ESI sync of blueprints and locations, with update status and manual refresh in the settings
+- 🔗 Characters and corporations can also be added through CharLink when it is installed
+- 🔕 Per-user setting to disable all notifications
+- 🌍 Translated into several languages via Weblate
 
-- **Interactive Blueprint Catalog & Directory**:
-  - Browse public blueprints offered by characters and corporations across your alliance.
-  - Global blueprint search in the catalog directory with real-time preview of matching blueprints on provider cards.
-  - Filter blueprints by type (Originals / BPOs, Copies / BPCs), group, and location.
-  - Dedicated `/overview/` route with direct navigation and deep-linking into provider catalogs.
-- **Batch Ordering System & Shopping Cart**:
-  - Add multiple blueprints across different providers into a unified shopping cart.
-  - Customize requested runs and copy quantities per item with optional customer notes.
-  - Complete order workflow with status tracking (Pending, Accepted, Delivered, Declined, Cancelled).
-  - Dedicated order management dashboard with tab filtering, order history, and deletion.
-  - Role-based manager permissions for order oversight (global and corporation-scoped).
-- **Personal & Corporation Inventory (`My Blueprints`)**:
-  - Comprehensive overview of your own personal and corporation blueprint inventories.
-  - Interactive KPI summary cards for quick filtering between BPOs and BPCs.
-  - Detailed blueprint stats including Material Efficiency (ME), Time Efficiency (TE), runs, and storage locations.
-- **Flexible Catalog Offering & Privacy Controls**:
-  - Toggle public or private visibility for each character and corporation catalog.
-  - Configurable offering modes: Offer all blueprints, BPOs only, or BPCs only.
-  - Selective BPO offering: Selectively publish specific BPOs while keeping sensitive blueprints unlisted.
-- **Automated EVE Online ESI Synchronization**:
-  - Background synchronization for blueprints, character/corporation assets, stations, and citadels via Celery tasks.
-  - Live status indicators, timestamp tracking, and error reporting in the settings dashboard.
-- **Discord & Alliance Auth Notifications**:
-  - Instant Discord notifications for new orders and order status changes with direct order links.
-  - Configurable notification recipient groups globally and per owner.
-- **Administration Dashboard**:
-  - Dedicated `/administration/` view (requires the `full_access` permission) to inspect all owners and raw inventories across the installation.
-  - On-demand sync task triggers and global notification group configuration.
-- **Modern Responsive React SPA**:
-  - Built with React, TypeScript, and Vite for a fast and fluid user experience.
-  - Dark-mode optimized design with responsive tables, loading animations, and standardized modals.
-- **Multi-Language Support**:
-  - Full localization support for English and German.
+## 📸 Screenshots
 
-## Screenshots<a name="screenshots"></a>
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/blueprints.png" alt="Blueprints" width="400"><br><b>Blueprints</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/orders.png" alt="Orders" width="400"><br><b>Orders</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/superuser.png" alt="Administration" width="400"><br><b>Administration</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/discord.png" alt="Discord notification" width="400"><br><b>Discord notification</b></td>
+  </tr>
+</table>
 
-![Image: overview]
-![Image: administration]
-![Image: orders]
-![Image: blueprints]
-![Image: discord]
+## 📦 Installation
 
-## Installation<a name="installation"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14.
+> AA Blueprint Forge uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data; it is installed automatically.
 
-> [!NOTE]
-> AA Blueprint Forge needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
+### 1. Install the package
 
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-blueprint-forge
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the apps to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "eve_sde",  # only if it not already existing
+INSTALLED_APPS += [
+    "eve_sde",  # skip if already installed
     "bpforge",
-    # other apps?
 ]
 
-# This line is right below the `INSTALLED_APPS` list, if not already exist!
+# Required by eve_sde, skip if already present
 INSTALLED_APPS = ["modeltranslation"] + INSTALLED_APPS
 ```
 
-### Step 3 - Add the Scheduled Tasks<a name="step-3---add-the-scheduled-tasks"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled task to `local.py`
 
 ```python
 if "bpforge" in INSTALLED_APPS:
     CELERYBEAT_SCHEDULE["AA Blueprint Forge :: Update Blueprints"] = {
         "task": "bpforge.tasks.update_all_blueprints",
-        "schedule": 600,
+        "schedule": 600,  # every 10 minutes
+    }
+
+# Skip if you already have it
+if "eve_sde" in INSTALLED_APPS:
+    CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
+        "task": "eve_sde.tasks.check_for_sde_updates",
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
     }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File<a name="step-31---optional-add-own-logger-file"></a>
+### 4. Migrate, load the SDE and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate bpforge
+python manage.py esde_load_sde   # once, skip if already loaded
+python manage.py collectstatic --noinput
+```
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions and add characters
+
+Give your members `bpforge.basic_access` (see [Permissions](#-permissions)), then each user adds their characters with **Add Character** and, for a corporation shop, **Add Corporation** in the app menu.
+
+> [!NOTE]
+> Discord messages need a Discord account linked to the user and one of
+> [allianceauth-discordbot](https://github.com/Solar-Helix-Independent-Transport/allianceauth-discordbot) or
+> [discordproxy](https://pypi.org/project/discordproxy/). Without them, users only get the Alliance Auth notification.
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["bpforge_file"] = {
@@ -130,65 +139,50 @@ LOGGING["loggers"]["extensions.bpforge"] = {
 }
 ```
 
-### Step 4 - Migrate & Preload EVE SDE Data<a name="step-4---migrate--preload-eve-sde-data"></a>
+</details>
 
-AA Blueprint Forge uses EVE SDE data to map IDs to names for EveTypes. You will need to preload some data from SDE once.
+## 🔐 Permissions
+
+> [!NOTE]
+> `basic_access` is always needed to use the app; `manage_access` and `full_access` do not include it.
+
+| Permission      | Who should get it    | Grants                                                                                            |
+| :-------------- | :------------------- | :------------------------------------------------------------------------------------------------ |
+| `basic_access`  | All members          | Use the app: browse the catalog, order, add their own characters and corporations, run their shop |
+| `manage_access` | Corporation managers | Manage the orders of their own corporation (the Manage tab in Orders)                             |
+| `full_access`   | Admins               | See and manage all shops and orders, open the Administration page                                 |
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                    | Default                                | Description                                                           |
+| :------------------------- | :------------------------------------- | :-------------------------------------------------------------------- |
+| `BPFORGE_APP_NAME`         | `"Blueprint Forge"`                    | Name of the app in the menu                                           |
+| `BPFORGE_TASKS_TIME_LIMIT` | `1200`                                 | Time in seconds after which a task times out                          |
+| `BPFORGE_BULK_BATCH_SIZE`  | `500`                                  | Database rows per batch when blueprints are saved                     |
+| `BPFORGE_STALE_TYPES`      | `{"blueprints": 60, "locations": 720}` | Minutes after which a section counts as outdated and is fetched again |
+
+## 🔄 Updating
 
 ```shell
-python manage.py migrate eve_sde
-python manage.py esde_load_sde
-```
-
-### Step 4.1 - Migrate App and collect static<a name="step-41---migrate-app-and-collect-static"></a>
-
-Migrate the app and collect static.
-
-```shell
+pip install -U aa-blueprint-forge
 python manage.py migrate bpforge
 python manage.py collectstatic --noinput
 ```
 
-### Step 5 - Setting up Permissions<a name="step-5---setting-up-permissions"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-With the Following IDs you can set up the permissions for Blueprint Forge
-
-| ID              | Description                    | Details                                                                         |
-| :-------------- | :----------------------------- | :------------------------------------------------------------------------------ |
-| `basic_access`  | Can access Blueprint Forge     | All members with this permission can access the Blueprint Forge module.         |
-| `manage_access` | Can Manage Blueprint Forge     | Can manage application settings and data.                                       |
-| `full_access`   | Full access to Blueprint Forge | Administrative access with full management permissions for the Blueprint Forge. |
-
-### Step 6 - (Optional) Setting up Compatibilies<a name="step-6---optional-setting-up-compatibilies"></a>
-
-The Following Settings can be setting up in the `local.py`
-
-- BPFORGE_APP_NAME: `"YOURNAME"` - Set the name of the APP
-- BPFORGE_TASKS_TIME_LIMIT: `7200` - Defines the time (in seconds) a task will timeout
-
-If you set up BPFORGE_LOGGER_USE to `True` you need to add the following code below:
-
-## Frontend<a name="frontend"></a>
-
-The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react) and are translated once in its own Weblate component.
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-blueprint-forge/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The texts of the shared components live in the namespace `aa-geuthur-react`; the package bundles them and registers them with i18next itself, so the app neither copies nor loads them. Both are translated on Weblate, the package in its own component. Only `en` is maintained by the scanner (`make react-translations`). The other language files hold only real translations, as Weblate writes them; keys that are not translated are missing and fall back to English at runtime.
+Help translate AA Blueprint Forge into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+## 🤝 Contributing
 
-## Contributing<a name="contributing"></a>
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-blueprint-forge/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
 
-You want to improve the project?
-Please ensure you read the [Contribution Guidelines]
+If you like the app, you can support it here:
 
-<!-- MD Links -->
-
-[contribution guidelines]: https://github.com/Geuthur/aa-blueprint-forge/blob/master/CONTRIBUTING.md "Contribution Guidelines"
-[image: administration]: https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/superuser.png "Blueprint Forge Administration"
-[image: blueprints]: https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/blueprints.png "Blueprint Forge Blueprints"
-[image: discord]: https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/discord.png "Blueprint Forge Discord"
-[image: orders]: https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/orders.png "Blueprint Forge Orders"
-[image: overview]: https://raw.githubusercontent.com/geuthur/aa-blueprint-forge/master/docs/images/overview.png "Blueprint Forge Overview"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
