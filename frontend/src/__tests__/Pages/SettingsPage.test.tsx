@@ -30,7 +30,7 @@ vi.mock("@/Api/calls/settings", async (importOriginal) => ({
 const mutate = vi.fn();
 
 const mockSettings = (
-  data: { disable_notifications: boolean } | undefined,
+  data: { disable_notifications: boolean; group_public_catalog?: boolean } | undefined,
   state: { isLoading?: boolean; isError?: boolean; isPending?: boolean; isMutationError?: boolean } = {},
 ) => {
   vi.mocked(useUserSettings).mockReturnValue({
@@ -104,6 +104,22 @@ describe("SettingsPage", () => {
 
     // Expected Result
     expect(mutate).toHaveBeenCalledWith({ disable_notifications: true });
+  });
+
+  it("should save the combined catalog preference when its switch is enabled", async () => {
+    // Test Data
+    const user = userEvent.setup();
+    mockSettings({ disable_notifications: false, group_public_catalog: false });
+
+    // Test Action
+    renderPage();
+    const toggle = await screen.findByRole("switch", {
+      name: "Combine my characters in the catalog",
+    });
+    await user.click(toggle);
+
+    // Expected Result
+    expect(mutate).toHaveBeenCalledWith({ group_public_catalog: true });
   });
 
   it("should render linked owners and allow toggling public shop status via switch or row", async () => {

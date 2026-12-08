@@ -300,10 +300,14 @@ export const SettingsPage: React.FC = () => {
         {/* User Notifications Card */}
         <UserSettingsCard
           disableNotifications={settings?.disable_notifications ?? false}
+          groupPublicCatalog={settings?.group_public_catalog ?? false}
           isPending={updateMutation.isPending}
           isError={updateMutation.isError}
           onToggleNotifications={(checked) =>
             updateMutation.mutate({ disable_notifications: checked })
+          }
+          onToggleGroupCatalog={(checked) =>
+            updateMutation.mutate({ group_public_catalog: checked })
           }
         />
 

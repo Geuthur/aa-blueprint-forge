@@ -13,6 +13,12 @@ import type { BlueprintItem } from "@/Components/BlueprintTable/BlueprintTableCo
 import { CatalogDetailSection } from "@/Components/Main/CatalogDetailSection";
 import { CatalogDirectorySection } from "@/Components/Main/CatalogDirectorySection";
 import {
+  buildCatalogEntries,
+  catalogEntryKey,
+  type CatalogEntry,
+} from "@/Components/Main/catalogEntries";
+import {
+  useAccountBlueprints,
   useCatalogBlueprints,
   useCreateOrder,
   usePublicCatalogs,
@@ -28,7 +34,10 @@ function MainPage() {
 
   const [selectedCatalogId, setSelectedCatalogId] = useQueryState("catalog", parseAsInteger);
   const [legacyShopId] = useQueryState("shop", parseAsInteger);
-  const activeCatalogId = selectedCatalogId ?? legacyShopId;
+  const [selectedAccountId, setSelectedAccountId] = useQueryState("account", parseAsInteger);
+  const activeCatalogId = selectedAccountId ? null : (selectedCatalogId ?? legacyShopId);
+  const activeAccountId = selectedAccountId ?? null;
+  const isCatalogOpen = Boolean(activeCatalogId || activeAccountId);
 
   const [catalogTypeFilter, setCatalogTypeFilter] = useState<"all" | "bpo" | "bpc">("all");
   const [cart, setCart] = useState<Map<number, CartItem>>(new Map());
@@ -43,14 +52,20 @@ function MainPage() {
     refetch: refetchShops,
   } = usePublicCatalogs();
 
-  const selectedOwner = shops.find((s) => s.id === activeCatalogId) ?? undefined;
+  const entries = useMemo(() => buildCatalogEntries(shops), [shops]);
 
-  // Load blueprints for the selected owner
+  const selectedOwner = activeAccountId
+    ? entries.find((e) => e.kind === "account" && e.id === activeAccountId)?.owner
+    : (shops.find((s) => s.id === activeCatalogId) ?? undefined);
+
+  // Load blueprints for the selected owner or account
+  const ownerBlueprints = useCatalogBlueprints(activeCatalogId);
+  const accountBlueprints = useAccountBlueprints(activeAccountId);
   const {
     data: blueprints = [],
     isLoading: isBlueprintsLoading,
     refetch: refetchBlueprints,
-  } = useCatalogBlueprints(activeCatalogId);
+  } = activeAccountId ? accountBlueprints : ownerBlueprints;
 
   const trimmedSearch = searchTerm.trim();
   const isSearchingBlueprints = trimmedSearch.length >= 2;
@@ -58,7 +73,7 @@ function MainPage() {
   // Search blueprints across public catalogs when search term >= 2 characters
   const { data: searchResults = [], isFetching: isSearchFetching } = useSearchPublicBlueprints(
     trimmedSearch,
-    isSearchingBlueprints && !activeCatalogId,
+    isSearchingBlueprints && !isCatalogOpen,
   );
 
   const matchingByOwner = useMemo(() => {
@@ -73,19 +88,34 @@ function MainPage() {
   }, [searchResults]);
 
   // Order submission mutation
-  const orderMutation = useCreateOrder(() => {
-    setCart(new Map());
-    setShowOrderModal(false);
-  });
+  const orderMutation = useCreateOrder();
 
-  const submitOrder = (note: string) => {
-    if (!activeCatalogId) throw new Error("No catalog selected.");
-    const items = Array.from(cart.values()).map((c) => ({
-      blueprint_id: c.blueprint.item_id,
-      quantity: c.quantity,
-      runs: c.runs,
-    }));
-    return orderMutation.mutateAsync({ owner_id: activeCatalogId, note, items });
+  // One order per owner: a combined account catalog can hold blueprints of several characters
+  const submitOrder = async (note: string) => {
+    if (!isCatalogOpen) throw new Error("No catalog selected.");
+    const byOwner = new Map<number, CartItem[]>();
+    for (const item of cart.values()) {
+      const ownerId = item.blueprint.owner_id;
+      byOwner.set(ownerId, [...(byOwner.get(ownerId) ?? []), item]);
+    }
+    for (const [ownerId, ownerItems] of byOwner) {
+      await orderMutation.mutateAsync({
+        owner_id: ownerId,
+        note,
+        items: ownerItems.map((c) => ({
+          blueprint_id: c.blueprint.item_id,
+          quantity: c.quantity,
+          runs: c.runs,
+        })),
+      });
+      // Placed orders leave the cart, so a retry after an error does not repeat them
+      setCart((prev) => {
+        const next = new Map(prev);
+        ownerItems.forEach((c) => next.delete(c.blueprint.item_id));
+        return next;
+      });
+    }
+    setShowOrderModal(false);
   };
 
   // Cart operations
@@ -135,11 +165,20 @@ function MainPage() {
     });
   };
 
-  const handleBackToDirectory = () => {
-    setSelectedCatalogId(null);
-    setCatalogTypeFilter("all");
+  const openCatalog = (entry: CatalogEntry | null, initialType: "all" | "bpo" | "bpc" = "all") => {
+    setSelectedCatalogId(entry?.kind === "owner" ? entry.id : null);
+    setSelectedAccountId(entry?.kind === "account" ? entry.id : null);
+    setCatalogTypeFilter(initialType);
     setCart(new Map());
   };
+
+  const handleBackToDirectory = () => openCatalog(null);
+
+  const selectedEntryKey = activeAccountId
+    ? catalogEntryKey({ kind: "account", id: activeAccountId })
+    : activeCatalogId
+      ? catalogEntryKey({ kind: "owner", id: activeCatalogId })
+      : "";
 
   return (
     <main className="d-flex flex-column gap-3">
@@ -148,13 +187,13 @@ function MainPage() {
         name={
           selectedOwner
             ? selectedOwner.name
-            : activeCatalogId
+            : isCatalogOpen
               ? t("Blueprint Catalog")
               : t("Blueprints")
         }
       >
         <div className="d-flex align-items-center gap-2">
-          {activeCatalogId &&
+          {isCatalogOpen &&
             renderTooltip(
               t("All Blueprints"),
               <Button
@@ -171,25 +210,29 @@ function MainPage() {
           {/* Catalog select dropdown */}
           <Form.Select
             size="sm"
-            value={activeCatalogId ?? ""}
+            value={selectedEntryKey}
             aria-label={t("Select Catalog")}
             onChange={(e) => {
               const val = e.target.value;
-              setSelectedCatalogId(val ? Number(val) : null);
-              setCatalogTypeFilter("all");
-              setCart(new Map());
+              openCatalog(entries.find((entry) => catalogEntryKey(entry) === val) ?? null);
             }}
             className={styles["catalog-select-dropdown"]}
           >
             <option value="">{t("All Blueprints (Overview)")}</option>
-            {shops.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} ({s.is_corporation ? t("Corporation") : t("Personal")})
+            {entries.map((entry) => (
+              <option key={catalogEntryKey(entry)} value={catalogEntryKey(entry)}>
+                {entry.owner.name} (
+                {entry.kind === "account"
+                  ? t("All Characters")
+                  : entry.owner.is_corporation
+                    ? t("Corporation")
+                    : t("Personal")}
+                )
               </option>
             ))}
           </Form.Select>
 
-          {!activeCatalogId &&
+          {!isCatalogOpen &&
             renderTooltip(
               t("Refresh"),
               <Button
@@ -206,26 +249,24 @@ function MainPage() {
       </BaseSectionHeader>
 
       {/* View 1: Public Blueprint Catalog Directory */}
-      {!activeCatalogId && (
+      {!isCatalogOpen && (
         <CatalogDirectorySection
-          shops={shops}
+          entries={entries}
           isLoading={isShopsLoading}
           isError={isShopsError}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           isSearchFetching={isSearchFetching}
           searchResults={matchingByOwner}
-          onSelectShop={(o, initialType) => {
-            setSelectedCatalogId(o.id);
-            setCatalogTypeFilter(initialType ?? "all");
-          }}
+          onSelectShop={(entry, initialType) => openCatalog(entry, initialType ?? "all")}
         />
       )}
 
       {/* View 2: Selected Owner Blueprint Catalog */}
-      {activeCatalogId && (
+      {isCatalogOpen && (
         <CatalogDetailSection
           selectedOwner={selectedOwner}
+          isAccount={Boolean(activeAccountId)}
           blueprints={blueprints}
           isBlueprintsLoading={isBlueprintsLoading}
           catalogTypeFilter={catalogTypeFilter}

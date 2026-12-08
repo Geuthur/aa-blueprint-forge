@@ -20,6 +20,8 @@ type PublicOwner = components["schemas"]["OwnerPublicSchema"];
 
 interface CatalogDetailSectionProps {
   selectedOwner: PublicOwner | undefined;
+  /** The catalog combines the public characters of one account. */
+  isAccount?: boolean;
   blueprints: BlueprintItem[];
   isBlueprintsLoading: boolean;
   catalogTypeFilter: "all" | "bpo" | "bpc";
@@ -41,6 +43,7 @@ interface CatalogDetailSectionProps {
 
 export const CatalogDetailSection: React.FC<CatalogDetailSectionProps> = ({
   selectedOwner,
+  isAccount = false,
   blueprints,
   isBlueprintsLoading,
   catalogTypeFilter,
@@ -94,8 +97,12 @@ export const CatalogDetailSection: React.FC<CatalogDetailSectionProps> = ({
               <div>
                 <div className="d-flex align-items-center gap-2">
                   <h4 className="mb-0 fw-bold">{selectedOwner.name}</h4>
-                  <Badge bg={selectedOwner.is_corporation ? "info" : "secondary"}>
-                    {selectedOwner.is_corporation ? t("Corporation") : t("Personal")}
+                  <Badge bg={selectedOwner.is_corporation ? "info" : isAccount ? "success" : "secondary"}>
+                    {selectedOwner.is_corporation
+                      ? t("Corporation")
+                      : isAccount
+                        ? t("All Characters")
+                        : t("Personal")}
                   </Badge>
                 </div>
                 <p className="text-light small mb-0 mt-1">
@@ -139,6 +146,7 @@ export const CatalogDetailSection: React.FC<CatalogDetailSectionProps> = ({
             selectedBlueprints={cart}
             onToggleSelect={onToggleSelect}
             showSelectColumn={true}
+            showOwnerColumn={isAccount}
             typeFilter={catalogTypeFilter}
             onTypeFilterChange={onCatalogTypeFilterChange}
             onOpenOrderModal={onOpenOrderModal}

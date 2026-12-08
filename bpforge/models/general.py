@@ -143,6 +143,13 @@ class UserSettings(models.Model):
 
     disable_notifications = models.BooleanField(default=False)
 
+    group_public_catalog = models.BooleanField(
+        default=False,
+        help_text=_(
+            "Show the public catalogs of all your characters as one combined catalog."
+        ),
+    )
+
 
 class GeneralNotificationSettings(models.Model):
     """Global notification settings managed by Administration."""

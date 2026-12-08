@@ -14,6 +14,7 @@ from django.utils.translation import gettext as _
 from bpforge.api import schema
 from bpforge.api.helpers import get_owner_or_error
 from bpforge.models.blueprint import Blueprint, Owner
+from bpforge.models.general import UserSettings
 
 
 class ApiEndpoints:
@@ -42,6 +43,7 @@ class ApiEndpoints:
                 .select_related(
                     "character__character",
                     "corporation",
+                    "user__profile__main_character",
                 )
                 .annotate(
                     blueprint_count=Count("bpforge_blueprints", distinct=True),
@@ -69,6 +71,8 @@ class ApiEndpoints:
                     | Q(bpforge_update_status__has_token_error=True)
                 ).values_list("id", flat=True)
             )
+
+            grouping_user_ids = _grouping_user_ids()
 
             result: list[schema.OwnerPublicSchema] = []
             for owner in owners:
@@ -124,6 +128,7 @@ class ApiEndpoints:
                         bpo_count=effective_bpo,
                         bpc_count=effective_bpc,
                         has_errors=(owner.id in error_owner_ids),
+                        **_account_fields(owner, grouping_user_ids),
                     )
                 )
 
@@ -163,6 +168,37 @@ class ApiEndpoints:
             return HTTPStatus.OK, result
 
         @api.get(
+            "blueprints/account/{int:account_id}/",
+            response={
+                HTTPStatus.OK: list[schema.BlueprintItemSchema],
+                HTTPStatus.FORBIDDEN: schema.ErrorSchema,
+                HTTPStatus.NOT_FOUND: schema.ErrorSchema,
+            },
+            tags=self.tags,
+            summary="List blueprints of all public characters of one account",
+        )
+        def list_account_blueprints(
+            request, account_id: int
+        ):  # pylint: disable=unused-argument
+            # Only accounts that combine their catalogs are listed as one
+            owners = _grouped_character_owners().filter(user_id=account_id)
+            if account_id not in _grouping_user_ids() or not owners.exists():
+                return HTTPStatus.NOT_FOUND, {"error": _("Catalog not found.")}
+
+            blueprints = (
+                Blueprint.objects.with_catalog_relations()
+                .filter(owner__in=owners)
+                .in_catalog()
+                .order_by("eve_type__name", "owner_id")
+            )
+
+            result = [
+                schema.BlueprintItemSchema.from_blueprint(bp, include_location=False)
+                for bp in blueprints
+            ]
+            return HTTPStatus.OK, result
+
+        @api.get(
             "blueprints/{int:owner_id}/",
             response={
                 HTTPStatus.OK: list[schema.BlueprintItemSchema],
@@ -196,3 +232,35 @@ class ApiEndpoints:
                 for bp in blueprints
             ]
             return HTTPStatus.OK, result
+
+
+def _grouping_user_ids() -> set[int]:
+    """Users who show their public characters as one catalog."""
+    return set(
+        UserSettings.objects.filter(group_public_catalog=True).values_list(
+            "user_id", flat=True
+        )
+    )
+
+
+def _grouped_character_owners():
+    """Public character owners, the only owners that are combined per account."""
+    return Owner.objects.filter(
+        is_public=True, corporation__isnull=True, character__isnull=False
+    )
+
+
+def _account_fields(owner: Owner, grouping_user_ids: set[int]) -> dict:
+    """Account of a public character owner whose user combines the catalogs."""
+    if (
+        owner.corporation_id
+        or not owner.character_id
+        or owner.user_id not in grouping_user_ids
+    ):
+        return {}
+    main = getattr(getattr(owner.user, "profile", None), "main_character", None)
+    return {
+        "account_id": owner.user_id,
+        "account_name": main.character_name if main else owner.user.username,
+        "account_character_id": main.character_id if main else None,
+    }

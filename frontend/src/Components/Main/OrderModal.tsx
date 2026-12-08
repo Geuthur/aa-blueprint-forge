@@ -3,7 +3,7 @@ import React, { useState } from "react";
 
 // Third Party
 import { BaseModal, renderTooltip } from "aa-geuthur-react";
-import { ShoppingCart, Send, Trash2, AlertCircle } from "lucide-react";
+import { ShoppingCart, Send, Trash2, AlertCircle, Info } from "lucide-react";
 import { Button, Form, Table, Badge, Alert, Spinner } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
@@ -46,6 +46,8 @@ export const OrderModal: React.FC<OrderModalProps> = ({
   const { t } = useTranslation();
   const [note, setNote] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const characterNames = Array.from(new Set(items.map((item) => item.blueprint.owner_name)));
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -114,6 +116,17 @@ export const OrderModal: React.FC<OrderModalProps> = ({
           <Alert variant="danger" className="d-flex align-items-center gap-2 mb-3">
             <AlertCircle size={18} />
             <span>{errorMsg}</span>
+          </Alert>
+        )}
+
+        {characterNames.length > 1 && (
+          <Alert variant="info" className="d-flex align-items-center gap-2 mb-3">
+            <Info size={18} />
+            <span>
+              {t("Your selection comes from several characters. One order is placed per character: {{names}}", {
+                names: characterNames.join(", "),
+              })}
+            </span>
           </Alert>
         )}
 

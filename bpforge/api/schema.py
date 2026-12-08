@@ -45,10 +45,14 @@ class UserData(Schema):
 
 class UserSettingsSchema(Schema):
     disable_notifications: bool
+    group_public_catalog: bool
 
 
 class UserSettingsUpdateRequest(Schema):
-    disable_notifications: bool
+    """Fields left out keep their current value."""
+
+    disable_notifications: bool | None = None
+    group_public_catalog: bool | None = None
 
 
 class OwnerStatusSectionSchema(Schema):
@@ -186,6 +190,9 @@ class OwnerPublicSchema(Schema):
     bpo_count: int = 0
     bpc_count: int = 0
     has_errors: bool = False
+    account_id: int | None = None
+    account_name: str | None = None
+    account_character_id: int | None = None
 
 
 class BlueprintItemSchema(Schema):

@@ -19,6 +19,7 @@ export interface BlueprintTableColumnsOptions {
   onToggleSelect?: (blueprint: BlueprintItem) => void;
   showSelectColumn?: boolean;
   showLocationColumn?: boolean;
+  showOwnerColumn?: boolean;
 }
 
 export function getBlueprintColumns({
@@ -27,6 +28,7 @@ export function getBlueprintColumns({
   onToggleSelect,
   showSelectColumn = true,
   showLocationColumn = false,
+  showOwnerColumn = false,
 }: BlueprintTableColumnsOptions): BaseColumnDef<BlueprintItem, unknown>[] {
   const columnHelper = createBaseColumnHelper<BlueprintItem>();
 
@@ -122,6 +124,16 @@ export function getBlueprintColumns({
       ),
     })
   );
+
+  if (showOwnerColumn) {
+    columns.push(
+      columnHelper.accessor("owner_name", {
+        id: "owner_name",
+        header: t("Character"),
+        cell: ({ getValue }) => <span className="small">{String(getValue() ?? "")}</span>,
+      })
+    );
+  }
 
   if (showLocationColumn) {
     columns.push(

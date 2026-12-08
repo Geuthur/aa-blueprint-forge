@@ -194,6 +194,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/bpforge/api/blueprints/account/{account_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List blueprints of all public characters of one account */
+        get: operations["bpforge_api_blueprints_list_account_blueprints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/bpforge/api/blueprints/{owner_id}/": {
         parameters: {
             query?: never;
@@ -557,11 +574,18 @@ export interface components {
         UserSettingsSchema: {
             /** Disable Notifications */
             disable_notifications: boolean;
+            /** Group Public Catalog */
+            group_public_catalog: boolean;
         };
-        /** UserSettingsUpdateRequest */
+        /**
+         * UserSettingsUpdateRequest
+         * @description Fields left out keep their current value.
+         */
         UserSettingsUpdateRequest: {
             /** Disable Notifications */
-            disable_notifications: boolean;
+            disable_notifications?: boolean | null;
+            /** Group Public Catalog */
+            group_public_catalog?: boolean | null;
         };
         /**
          * OwnerSettingSchema
@@ -872,6 +896,12 @@ export interface components {
              * @default false
              */
             has_errors: boolean;
+            /** Account Id */
+            account_id?: number | null;
+            /** Account Name */
+            account_name?: string | null;
+            /** Account Character Id */
+            account_character_id?: number | null;
         };
         /**
          * BlueprintItemSchema
@@ -1554,6 +1584,46 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+        };
+    };
+    bpforge_api_blueprints_list_account_blueprints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlueprintItemSchema"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
