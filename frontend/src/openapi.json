@@ -715,6 +715,67 @@
         ]
       }
     },
+    "/bpforge/api/blueprints/account/{account_id}/": {
+      "get": {
+        "operationId": "bpforge_api_blueprints_list_account_blueprints",
+        "summary": "List blueprints of all public characters of one account",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_id",
+            "schema": {
+              "title": "Account Id",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BlueprintItemSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Shop"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/bpforge/api/blueprints/{owner_id}/": {
       "get": {
         "operationId": "bpforge_api_blueprints_list_owner_blueprints",
@@ -1864,24 +1925,45 @@
           "disable_notifications": {
             "title": "Disable Notifications",
             "type": "boolean"
+          },
+          "group_public_catalog": {
+            "title": "Group Public Catalog",
+            "type": "boolean"
           }
         },
         "required": [
-          "disable_notifications"
+          "disable_notifications",
+          "group_public_catalog"
         ],
         "title": "UserSettingsSchema",
         "type": "object"
       },
       "UserSettingsUpdateRequest": {
+        "description": "Fields left out keep their current value.",
         "properties": {
           "disable_notifications": {
-            "title": "Disable Notifications",
-            "type": "boolean"
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disable Notifications"
+          },
+          "group_public_catalog": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Public Catalog"
           }
         },
-        "required": [
-          "disable_notifications"
-        ],
         "title": "UserSettingsUpdateRequest",
         "type": "object"
       },
@@ -2549,6 +2631,39 @@
             "default": false,
             "title": "Has Errors",
             "type": "boolean"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "account_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Name"
+          },
+          "account_character_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Character Id"
           }
         },
         "required": [

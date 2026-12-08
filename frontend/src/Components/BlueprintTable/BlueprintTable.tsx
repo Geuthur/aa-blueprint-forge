@@ -21,6 +21,7 @@ interface BlueprintTableProps {
   onToggleSelect?: (blueprint: BlueprintItem) => void;
   showSelectColumn?: boolean;
   showLocationColumn?: boolean;
+  showOwnerColumn?: boolean;
   typeFilter?: "all" | "bpo" | "bpc";
   onTypeFilterChange?: (filter: "all" | "bpo" | "bpc") => void;
   showOwnerFilter?: boolean;
@@ -34,6 +35,7 @@ export const BlueprintTable: React.FC<BlueprintTableProps> = ({
   onToggleSelect,
   showSelectColumn = true,
   showLocationColumn = false,
+  showOwnerColumn = false,
   typeFilter: typeFilterProp,
   onTypeFilterChange,
   onOpenOrderModal,
@@ -88,8 +90,9 @@ export const BlueprintTable: React.FC<BlueprintTableProps> = ({
       onToggleSelect,
       showSelectColumn,
       showLocationColumn,
+      showOwnerColumn,
     });
-  }, [t, selectedIds, onToggleSelect, showSelectColumn, showLocationColumn]);
+  }, [t, selectedIds, onToggleSelect, showSelectColumn, showLocationColumn, showOwnerColumn]);
 
   return (
     <div className="d-flex flex-column gap-3">

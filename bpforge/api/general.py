@@ -333,9 +333,7 @@ class ApiEndpoints:
         )
         def get_user_settings(request):
             settings = UserSettings.objects.get_or_create(user=request.user)[0]
-            return schema.UserSettingsSchema(
-                disable_notifications=settings.disable_notifications
-            )
+            return _serialize_user_settings(settings)
 
         @api.put(
             "settings/",
@@ -348,11 +346,12 @@ class ApiEndpoints:
         )
         def update_user_settings(request, payload: schema.UserSettingsUpdateRequest):
             settings = UserSettings.objects.get_or_create(user=request.user)[0]
-            settings.disable_notifications = payload.disable_notifications
-            settings.save(update_fields=["disable_notifications"])
-            return schema.UserSettingsSchema(
-                disable_notifications=settings.disable_notifications
-            )
+            changes = payload.model_dump(exclude_none=True)
+            for field, value in changes.items():
+                setattr(settings, field, value)
+            if changes:
+                settings.save(update_fields=list(changes))
+            return _serialize_user_settings(settings)
 
         @api.get(
             "settings/owners/",
@@ -663,3 +662,10 @@ class ApiEndpoints:
                 message=_("Owner %(name)s and associated data deleted.")
                 % {"name": owner_name},
             )
+
+
+def _serialize_user_settings(settings: UserSettings) -> schema.UserSettingsSchema:
+    return schema.UserSettingsSchema(
+        disable_notifications=settings.disable_notifications,
+        group_public_catalog=settings.group_public_catalog,
+    )

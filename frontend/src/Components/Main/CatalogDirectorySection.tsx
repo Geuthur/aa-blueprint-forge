@@ -7,28 +7,26 @@ import { Alert, Card, Form, Spinner } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 // AA bpforge
-import type { components } from "@/Api/OpenApi";
 import type { BlueprintItem } from "@/Components/BlueprintTable/BlueprintTableColumns";
+import { entryMatches, type CatalogEntry } from "@/Components/Main/catalogEntries";
 import { OwnerCard } from "@/Components/Main/OwnerCard";
 
 // Styles
 import styles from "@/Styles/modules/Blueprint.module.css";
 
-type PublicOwner = components["schemas"]["OwnerPublicSchema"];
-
 interface CatalogDirectorySectionProps {
-  shops: PublicOwner[];
+  entries: CatalogEntry[];
   isLoading: boolean;
   isError: boolean;
   searchTerm: string;
   onSearchChange: (value: string) => void;
   isSearchFetching: boolean;
   searchResults: Record<number, BlueprintItem[]> | null;
-  onSelectShop: (shop: PublicOwner, defaultFilter?: "all" | "bpo" | "bpc") => void;
+  onSelectShop: (entry: CatalogEntry, defaultFilter?: "all" | "bpo" | "bpc") => void;
 }
 
 export const CatalogDirectorySection: React.FC<CatalogDirectorySectionProps> = ({
-  shops,
+  entries,
   isLoading,
   isError,
   searchTerm,
@@ -41,15 +39,17 @@ export const CatalogDirectorySection: React.FC<CatalogDirectorySectionProps> = (
 
   const filteredShops = React.useMemo(() => {
     if (!searchTerm.trim()) {
-      return shops;
+      return entries;
     }
     const lower = searchTerm.toLowerCase();
-    return shops.filter((s) => {
-      const matchesOwner = s.name.toLowerCase().includes(lower);
-      const matchesBlueprints = searchResults && (searchResults[s.id]?.length || 0) > 0;
+    return entries.filter((entry) => {
+      const matchesOwner = [entry.owner, ...entry.members].some((o) =>
+        o.name.toLowerCase().includes(lower),
+      );
+      const matchesBlueprints = Boolean(entryMatches(entry, searchResults));
       return matchesOwner || matchesBlueprints;
     });
-  }, [shops, searchTerm, searchResults]);
+  }, [entries, searchTerm, searchResults]);
 
   return (
     <section className="d-flex flex-column gap-3">
@@ -112,12 +112,13 @@ export const CatalogDirectorySection: React.FC<CatalogDirectorySectionProps> = (
 
       {!isLoading && !isError && filteredShops.length > 0 && (
         <div className="row g-3">
-          {filteredShops.map((shop) => (
-            <div key={shop.id} className="col-12 col-md-6 col-lg-4">
+          {filteredShops.map((entry) => (
+            <div key={`${entry.kind}-${entry.id}`} className="col-12 col-md-6 col-lg-4">
               <OwnerCard
-                owner={shop}
-                matchingBlueprints={searchResults ? searchResults[shop.id] : undefined}
-                onSelect={onSelectShop}
+                owner={entry.owner}
+                members={entry.kind === "account" ? entry.members : undefined}
+                matchingBlueprints={entryMatches(entry, searchResults)}
+                onSelect={(_owner, initialType) => onSelectShop(entry, initialType)}
               />
             </div>
           ))}

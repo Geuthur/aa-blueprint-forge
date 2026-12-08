@@ -10,6 +10,7 @@ import { ProjectName } from "@/constants";
 export const catalogQueryKeys = {
   catalogs: ["PublicCatalogs"] as const,
   blueprints: (ownerId: number) => ["CatalogBlueprints", ownerId] as const,
+  accountBlueprints: (accountId: number) => ["AccountCatalogBlueprints", accountId] as const,
   search: (query: string) => ["SearchPublicBlueprints", query] as const,
 };
 
@@ -29,6 +30,24 @@ export async function loadCatalogBlueprints(
       path: { owner_id: ownerId },
     },
   });
+  if (error || !data) {
+    throw new Error(apiErrorMessage(error, "Failed to load catalog blueprints"));
+  }
+  return data;
+}
+
+/** Blueprints of all public characters of an account that combines its catalogs. */
+export async function loadAccountBlueprints(
+  accountId: number,
+): Promise<components["schemas"]["BlueprintItemSchema"][]> {
+  const { data, error } = await apiClient.GET(
+    `/${ProjectName}/api/blueprints/account/{account_id}/`,
+    {
+      params: {
+        path: { account_id: accountId },
+      },
+    },
+  );
   if (error || !data) {
     throw new Error(apiErrorMessage(error, "Failed to load catalog blueprints"));
   }

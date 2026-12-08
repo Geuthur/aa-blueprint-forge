@@ -26,6 +26,10 @@ Section Order:
 ### Removed
 -->
 
+### Added
+
+- Public catalog: new setting "Combine my characters in the catalog" shows all public characters of an account as one card; orders are still placed per character, corporations stay separate (off by default)
+
 ### Changed
 
 - README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md

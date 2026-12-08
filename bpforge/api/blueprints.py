@@ -14,6 +14,7 @@ from django.utils.translation import gettext as _
 from bpforge.api import schema
 from bpforge.api.helpers import get_owner_or_error
 from bpforge.models.blueprint import Blueprint, Owner
+from bpforge.models.general import UserSettings
 
 
 class ApiEndpoints:
@@ -70,6 +71,8 @@ class ApiEndpoints:
                 ).values_list("id", flat=True)
             )
 
+            account_names = _account_names(owners)
+
             result: list[schema.OwnerPublicSchema] = []
             for owner in owners:
                 if owner.corporation:
@@ -124,6 +127,7 @@ class ApiEndpoints:
                         bpo_count=effective_bpo,
                         bpc_count=effective_bpc,
                         has_errors=(owner.id in error_owner_ids),
+                        **_account_fields(owner, account_names),
                     )
                 )
 
@@ -163,6 +167,37 @@ class ApiEndpoints:
             return HTTPStatus.OK, result
 
         @api.get(
+            "blueprints/account/{int:account_id}/",
+            response={
+                HTTPStatus.OK: list[schema.BlueprintItemSchema],
+                HTTPStatus.FORBIDDEN: schema.ErrorSchema,
+                HTTPStatus.NOT_FOUND: schema.ErrorSchema,
+            },
+            tags=self.tags,
+            summary="List blueprints of all public characters of one account",
+        )
+        def list_account_blueprints(
+            request, account_id: int
+        ):  # pylint: disable=unused-argument
+            # Only accounts that combine their catalogs are listed as one
+            owners = _grouped_character_owners().filter(user_id=account_id)
+            if account_id not in _grouping_user_ids() or not owners.exists():
+                return HTTPStatus.NOT_FOUND, {"error": _("Catalog not found.")}
+
+            blueprints = (
+                Blueprint.objects.with_catalog_relations()
+                .filter(owner__in=owners)
+                .in_catalog()
+                .order_by("eve_type__name", "owner_id")
+            )
+
+            result = [
+                schema.BlueprintItemSchema.from_blueprint(bp, include_location=False)
+                for bp in blueprints
+            ]
+            return HTTPStatus.OK, result
+
+        @api.get(
             "blueprints/{int:owner_id}/",
             response={
                 HTTPStatus.OK: list[schema.BlueprintItemSchema],
@@ -196,3 +231,64 @@ class ApiEndpoints:
                 for bp in blueprints
             ]
             return HTTPStatus.OK, result
+
+
+def _grouping_user_ids() -> set[int]:
+    """Users who show their public characters as one catalog."""
+    return set(
+        UserSettings.objects.filter(group_public_catalog=True).values_list(
+            "user_id", flat=True
+        )
+    )
+
+
+def _grouped_character_owners():
+    """Public character owners, the only owners that are combined per account."""
+    return Owner.objects.filter(
+        is_public=True, corporation__isnull=True, character__isnull=False
+    )
+
+
+def _account_fields(owner: Owner, account_names: dict[int, tuple[str, int]]) -> dict:
+    """Account of a public character owner whose user combines the catalogs."""
+    if owner.corporation_id or owner.user_id not in account_names:
+        return {}
+    name, character_id = account_names[owner.user_id]
+    return {
+        "account_id": owner.user_id,
+        "account_name": name,
+        "account_character_id": character_id,
+    }
+
+
+def _account_names(owners) -> dict[int, tuple[str, int]]:
+    """
+    Name and character ID of each combined account.
+
+    Only public characters are shown: the main when it is public itself,
+    otherwise the first public character, so a private main is not revealed.
+    """
+    grouping_user_ids = _grouping_user_ids()
+    public_chars: dict[int, list] = {}
+    for owner in owners:
+        if (
+            owner.user_id in grouping_user_ids
+            and owner.character_id
+            and not (owner.corporation_id)
+        ):
+            public_chars.setdefault(owner.user_id, []).append(owner.character.character)
+
+    result = {}
+    for user_id, characters in public_chars.items():
+        characters.sort(key=lambda c: c.character_id)
+        main = characters[0]
+        main_id = (
+            Owner.objects.filter(user_id=user_id)
+            .values_list("user__profile__main_character__character_id", flat=True)
+            .first()
+        )
+        for character in characters:
+            if character.character_id == main_id:
+                main = character
+        result[user_id] = (main.character_name, main.character_id)
+    return result

@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   catalogQueryKeys,
   createOrder,
+  loadAccountBlueprints,
   loadCatalogBlueprints,
   loadPublicCatalogs,
   searchPublicBlueprints,
@@ -25,6 +26,15 @@ export function useCatalogBlueprints(catalogId: number | null) {
     queryKey: catalogId ? catalogQueryKeys.blueprints(catalogId) : ["none"],
     queryFn: () => (catalogId ? loadCatalogBlueprints(catalogId) : Promise.resolve([])),
     enabled: Boolean(catalogId),
+  });
+}
+
+/** Loads the combined blueprints of an account; stays disabled while no account is selected. */
+export function useAccountBlueprints(accountId: number | null) {
+  return useQuery({
+    queryKey: accountId ? catalogQueryKeys.accountBlueprints(accountId) : ["none"],
+    queryFn: () => (accountId ? loadAccountBlueprints(accountId) : Promise.resolve([])),
+    enabled: Boolean(accountId),
   });
 }
 

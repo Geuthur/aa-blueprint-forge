@@ -3,7 +3,7 @@ import React from "react";
 
 // Third Party
 import { OwnerPortrait, renderTooltip } from "aa-geuthur-react";
-import { ShoppingBag, Box, Layers, Building2, User } from "lucide-react";
+import { ShoppingBag, Box, Layers, Building2, User, Users } from "lucide-react";
 import { Card, Button } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
@@ -20,11 +20,19 @@ type PublicOwner = components["schemas"]["OwnerPublicSchema"];
 interface OwnerCardProps {
   owner: PublicOwner;
   matchingBlueprints?: BlueprintItem[];
+  /** Characters behind a combined account card. */
+  members?: PublicOwner[];
   onSelect: (owner: PublicOwner, initialType?: "bpo" | "bpc") => void;
 }
 
-export const OwnerCard: React.FC<OwnerCardProps> = ({ owner, matchingBlueprints, onSelect }) => {
+export const OwnerCard: React.FC<OwnerCardProps> = ({
+  owner,
+  matchingBlueprints,
+  members,
+  onSelect,
+}) => {
   const { t } = useTranslation();
+  const isAccount = Boolean(members && members.length > 1);
 
   const avatarUrl = owner.is_corporation && owner.corporation_id
     ? imageServer("corporations", owner.corporation_id, 128)
@@ -51,7 +59,19 @@ export const OwnerCard: React.FC<OwnerCardProps> = ({ owner, matchingBlueprints,
               </h5>
             )}
             <div className="d-flex align-items-center gap-1 text-light small">
-              {owner.is_corporation ? (
+              {isAccount ? (
+                renderTooltip(
+                  (members ?? []).map((member) => member.name).join(", "),
+                  <span className="d-flex align-items-center gap-1">
+                    <Users size={14} className="text-success" />
+                    <span>
+                      {t("Personal Blueprints of {{count}} characters", {
+                        count: members?.length ?? 0,
+                      })}
+                    </span>
+                  </span>
+                )
+              ) : owner.is_corporation ? (
                 <>
                   <Building2 size={14} className="text-info" />
                   <span>{t("Corporation Blueprints")}</span>
