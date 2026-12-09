@@ -26,33 +26,30 @@ Section Order:
 ### Removed
 -->
 
+<!-- Your changes go here -->
+
+## [2.1.0] - 2026-12-09
+
 ### Added
 
 - Public catalog: new setting "Combine my characters in the catalog" shows all public characters of an account as one card; orders are still placed per character, corporations stay separate (off by default)
-
-### Changed
-
-- Requires django-eveonline-sde 2.0 or newer
-- [CHANGE] `User`, `Group` and `Permission` are imported from the Alliance Auth proxy models instead of `django.contrib.auth.models`
-- README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
-- [CHANGE] The model graph `aa-blueprint-forge-models.png` shows the current models (order history, copied blueprint values); it was still on the state of 1.1.0.
-- [CHANGE] `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. Permissions and behaviour are unchanged.
-- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
-- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
-- Requires Python 3.12 or newer
-- pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
-- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
-- CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
-
-<!-- Your changes go here -->
+- CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to 6 and checks that the data is kept
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" against Alliance Auth 6 / Django 6
 
 ### Fixed
 
-- Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
+- Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 
 ### Changed
 
+- Requires Python 3.12 or newer and django-eveonline-sde 2.0 or newer
+- `User`, `Group` and `Permission` are imported from the Alliance Auth proxy models instead of `django.contrib.auth.models`
+- `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template; permissions and behaviour are unchanged
 - Frontend: aa-geuthur-react 2.0.0
+- The model graph shows the current models (order history, copied blueprint values)
+- README: new layout with feature table, screenshots, installation, permission and settings tables and an update guide; translation details moved to CONTRIBUTING.md
+- CI: checks run only on pull requests and pushes to `master`, the PyPI build test workflow is removed, Python tests run on 3.12 to 3.14 and against MySQL 9.7
+- pre-commit targets Python 3.12
 
 ## [2.0.0] - 2026-11-24
 
@@ -322,4 +319,5 @@ Section Order:
 [1.0.2]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.0.1...v1.0.2 "v1.0.2"
 [1.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.0.2...v1.1.0 "v1.1.0"
 [2.0.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.1.0...v2.0.0 "v2.0.0"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.0.0...HEAD "In Development"
+[2.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.0.0...v2.1.0 "v2.1.0"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...HEAD "In Development"
