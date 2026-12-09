@@ -369,5 +369,11 @@
   "History": "Historie",
   "Failed to load": "Laden fehlgeschlagen",
   "Order Management (Manager)": "Auftragsverwaltung (Verwalter)",
-  "Matching Blueprints ({{total}})": "Passende Blaupausen ({{total}})"
+  "Matching Blueprints ({{total}})": "Passende Blaupausen ({{total}})",
+  "All Characters": "Alle Charaktere",
+  "Your selection comes from several characters. One order is placed per character: {{names}}": "Deine Auswahl stammt von mehreren Charakteren. Je Charakter wird eine Bestellung aufgegeben: {{names}}",
+  "Personal Blueprints of {{count}} characters_one": "Persönliche Blueprints von {{count}} Charakter",
+  "Personal Blueprints of {{count}} characters_other": "Persönliche Blueprints von {{count}} Charakteren",
+  "Combine my characters in the catalog": "Meine Charaktere im Katalog zusammenfassen",
+  "When enabled, the public catalogs of your characters appear as one card for your account. Buyers still place one order per character. Corporations stay separate.": "Wenn aktiviert, erscheinen die öffentlichen Kataloge deiner Charaktere als eine Karte für dein Konto. Käufer geben weiterhin je Charakter eine Bestellung auf. Corporations bleiben getrennt."
 }
