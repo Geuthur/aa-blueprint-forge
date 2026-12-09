@@ -5,8 +5,8 @@ import json
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Django
-from django.contrib.auth.models import Group
+# Alliance Auth
+from allianceauth.groupmanagement.models import Group
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Owner, OwnerPublicType

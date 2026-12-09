@@ -7,9 +7,11 @@ from http import HTTPStatus
 from ninja import NinjaAPI
 
 # Django
-from django.contrib.auth.models import Group
 from django.db.models import Count, Q
 from django.utils.translation import gettext as _
+
+# Alliance Auth
+from allianceauth.groupmanagement.models import Group
 
 # AA Blueprint Forge
 from bpforge.api import schema
