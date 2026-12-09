@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Blueprint Forge\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-blueprint-forge/\n"
-"POT-Creation-Date: 2026-11-24 10:33+0100\n"
+"POT-Creation-Date: 2026-12-09 13:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,42 +72,42 @@ msgstr ""
 msgid "Force update queued for %(name)s."
 msgstr ""
 
-#: bpforge/api/administration.py:39 bpforge/api/administration.py:59
-#: bpforge/api/administration.py:86 bpforge/api/administration.py:114
-#: bpforge/api/administration.py:164 bpforge/api/administration.py:235
-#: bpforge/api/administration.py:274 bpforge/api/administration.py:313
+#: bpforge/api/administration.py:41 bpforge/api/administration.py:61
+#: bpforge/api/administration.py:88 bpforge/api/administration.py:116
+#: bpforge/api/administration.py:166 bpforge/api/administration.py:237
+#: bpforge/api/administration.py:276 bpforge/api/administration.py:315
 msgid "Administration permission required."
 msgstr ""
 
-#: bpforge/api/administration.py:195 bpforge/api/administration.py:244
-#: bpforge/api/administration.py:283 bpforge/api/administration.py:322
+#: bpforge/api/administration.py:197 bpforge/api/administration.py:246
+#: bpforge/api/administration.py:285 bpforge/api/administration.py:324
 #: bpforge/api/helpers.py:31
 msgid "Owner not found."
 msgstr ""
 
-#: bpforge/api/administration.py:287 bpforge/api/administration.py:347
+#: bpforge/api/administration.py:289 bpforge/api/administration.py:349
 msgid "Superuser permission required."
 msgstr ""
 
-#: bpforge/api/administration.py:296 bpforge/api/general.py:633
+#: bpforge/api/administration.py:298 bpforge/api/general.py:632
 #, python-brace-format
 msgid "Update task queued for {owner_name} (force_refresh={force_refresh})."
 msgstr ""
 
-#: bpforge/api/administration.py:329
+#: bpforge/api/administration.py:331
 #, python-brace-format
 msgid "Owner {owner_name} and all associated data deleted successfully."
 msgstr ""
 
-#: bpforge/api/administration.py:359
+#: bpforge/api/administration.py:361
 msgid "Queued Update All Characters"
 msgstr ""
 
-#: bpforge/api/administration.py:361
+#: bpforge/api/administration.py:363
 msgid "Queued Update All Corporations"
 msgstr ""
 
-#: bpforge/api/administration.py:363
+#: bpforge/api/administration.py:365
 msgid "Queued Update All Owners"
 msgstr ""
 
@@ -115,7 +115,11 @@ msgstr ""
 msgid "Permission Denied"
 msgstr ""
 
-#: bpforge/api/blueprints.py:181
+#: bpforge/api/blueprints.py:185
+msgid "Catalog not found."
+msgstr ""
+
+#: bpforge/api/blueprints.py:216
 msgid "This blueprint catalog is private."
 msgstr ""
 
@@ -147,19 +151,19 @@ msgstr ""
 msgid "Administration"
 msgstr ""
 
-#: bpforge/api/general.py:470 bpforge/api/general.py:505
-#: bpforge/api/general.py:549 bpforge/api/general.py:620
-#: bpforge/api/general.py:653 bpforge/api/orders.py:171
+#: bpforge/api/general.py:469 bpforge/api/general.py:504
+#: bpforge/api/general.py:548 bpforge/api/general.py:619
+#: bpforge/api/general.py:652 bpforge/api/orders.py:171
 #: bpforge/api/orders.py:228
 msgid "Permission Denied."
 msgstr ""
 
-#: bpforge/api/general.py:597
+#: bpforge/api/general.py:596
 #, python-format
 msgid "Queued updates for %(count)d owner(s)."
 msgstr ""
 
-#: bpforge/api/general.py:663
+#: bpforge/api/general.py:662
 #, python-format
 msgid "Owner %(name)s and associated data deleted."
 msgstr ""
@@ -354,15 +358,19 @@ msgstr ""
 msgid "Full access"
 msgstr ""
 
-#: bpforge/models/general.py:152 bpforge/models/general.py:153
+#: bpforge/models/general.py:149
+msgid "Show the public catalogs of all your characters as one combined catalog."
+msgstr ""
+
+#: bpforge/models/general.py:159 bpforge/models/general.py:160
 msgid "Notification Settings"
 msgstr ""
 
-#: bpforge/models/general.py:159
+#: bpforge/models/general.py:166
 msgid "Groups to notify globally when a new order is created."
 msgstr ""
 
-#: bpforge/models/general.py:166
+#: bpforge/models/general.py:173
 msgid "Groups to notify globally when an order status changes."
 msgstr ""
 
