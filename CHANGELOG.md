@@ -28,14 +28,6 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Added
-
-- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
-
-### Fixed
-
-- [FIX] Log entries show the calling module again (e.g. `bpforge.tasks:45`) instead of `bpforge.providers` for every message: `AppLogger` names each entry after the module it comes from
-
 ## [2.1.0] - 2026-12-09
 
 ### Added
@@ -43,10 +35,12 @@ Section Order:
 - Public catalog: new setting "Combine my characters in the catalog" shows all public characters of an account as one card; orders are still placed per character, corporations stay separate (off by default)
 - CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to 6 and checks that the data is kept
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" against Alliance Auth 6 / Django 6
+- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
 
 ### Fixed
 
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
+- Log entries show the calling module again (e.g. `bpforge.tasks:45`) instead of `bpforge.providers` for every message: `AppLogger` names each entry after the module it comes from
 
 ### Changed
 
