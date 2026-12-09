@@ -3,7 +3,6 @@
 # pylint: disable=unused-argument
 
 # Django
-from django.contrib.auth import get_user_model
 from django.db.models import QuerySet
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
@@ -48,7 +47,7 @@ def cancel_open_orders_of_owner(sender, instance: Owner, **kwargs):
 
 # Alliance Auth has a proxy of the user model, signals are sent for the deleted class
 @receiver(pre_delete, sender=User)
-@receiver(pre_delete, sender=get_user_model())
+@receiver(pre_delete, sender=User._meta.concrete_model)
 def cancel_open_orders_of_buyer(sender, instance: User, **kwargs):
     """Cancel the open orders of a deleted buyer."""
     _cancel_orders(

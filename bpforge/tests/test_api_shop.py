@@ -14,13 +14,12 @@ from evesde_factory.allianceauth import (
 
 # Django
 from django.apps import apps as django_apps
-from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Permission
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 # Alliance Auth
+from allianceauth.authentication.models import Permission, User
 from allianceauth.groupmanagement.models import Group
 
 # Alliance Auth (External Libs)
@@ -581,9 +580,6 @@ class TestApiOrders(AuthTestCase):
 
     def test_list_orders_should_show_location_to_corp_manager_of_buyer(self):
         # Test Data
-        # Django
-        from django.contrib.auth.models import Permission
-
         corp_manager = UserMainFactory()
         corp_manager.user_permissions.add(
             Permission.objects.get(
@@ -768,9 +764,6 @@ class TestApiOrders(AuthTestCase):
         self,
     ):
         # Test Data
-        # Django
-        from django.contrib.auth.models import Permission
-
         corp_manager = UserMainFactory()
         perm = Permission.objects.get(
             content_type__app_label="bpforge", codename="manage_access"
@@ -1226,7 +1219,7 @@ class TestOrderHistory(AuthTestCase):
         order = self._order(RequestStatus.PENDING, buyer=buyer)
 
         # Test Action
-        get_user_model().objects.get(pk=buyer.pk).delete()
+        User._meta.concrete_model.objects.get(pk=buyer.pk).delete()
 
         # Expected Result
         order.refresh_from_db()
