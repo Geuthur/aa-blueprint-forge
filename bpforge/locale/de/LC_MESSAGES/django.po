@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: AA Blueprint Forge\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "blueprint-forge/\n"
-"POT-Creation-Date: 2026-11-24 10:33+0100\n"
-"PO-Revision-Date: 2026-12-06 08:26+0000\n"
+"POT-Creation-Date: 2026-12-09 23:02+0100\n"
+"PO-Revision-Date: 2026-12-09 22:47+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: German <https://weblate.geuthur.de/projects/allianceauth/aa-"
 "blueprint-forge/de/>\n"
@@ -93,6 +93,9 @@ msgstr "Aktualisierung aller Eigentümer eingereiht"
 
 msgid "Permission Denied"
 msgstr "Zugriff verweigert"
+
+msgid "Catalog not found."
+msgstr "Katalog nicht gefunden."
 
 msgid "This blueprint catalog is private."
 msgstr "Dieser Blaupausen-Katalog ist privat."
@@ -280,6 +283,12 @@ msgstr "Kann verwalten"
 
 msgid "Full access"
 msgstr "Vollzugriff"
+
+msgid ""
+"Show the public catalogs of all your characters as one combined catalog."
+msgstr ""
+"Die öffentlichen Kataloge aller deiner Charaktere als einen gemeinsamen "
+"Katalog anzeigen."
 
 msgid "Notification Settings"
 msgstr "Benachrichtigungseinstellungen"

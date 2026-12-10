@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: AA Blueprint Forge\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "blueprint-forge/\n"
-"POT-Creation-Date: 2026-11-24 10:33+0100\n"
+"POT-Creation-Date: 2026-12-09 23:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -88,6 +88,9 @@ msgid "Queued Update All Owners"
 msgstr ""
 
 msgid "Permission Denied"
+msgstr ""
+
+msgid "Catalog not found."
 msgstr ""
 
 msgid "This blueprint catalog is private."
@@ -265,6 +268,10 @@ msgid "Can manage"
 msgstr ""
 
 msgid "Full access"
+msgstr ""
+
+msgid ""
+"Show the public catalogs of all your characters as one combined catalog."
 msgstr ""
 
 msgid "Notification Settings"
