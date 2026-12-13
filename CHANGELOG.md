@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.1.2] - 2026-12-13
+
 ### Fixed
 
 - Update of a character owner whose character ownership was removed failed with `AttributeError`; it now records a token error
@@ -333,4 +335,5 @@ Section Order:
 [2.0.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.1.0...v2.0.0 "v2.0.0"
 [2.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.0.0...v2.1.0 "v2.1.0"
 [2.1.1]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...v2.1.1 "v2.1.1"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...HEAD "In Development"
+[2.1.2]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...v2.1.2 "v2.1.2"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.2...HEAD "In Development"
