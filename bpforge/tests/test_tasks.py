@@ -25,7 +25,7 @@ from esi.exceptions import (
 # AA Blueprint Forge
 from bpforge import tasks
 from bpforge.errors import DownTimeError
-from bpforge.models.blueprint import Owner, OwnerUpdateStatus
+from bpforge.models.blueprint import Location, Owner, OwnerUpdateStatus
 from bpforge.models.helpers.update_manager import OwnerUpdateSection
 from bpforge.providers import DOWNTIME_TIMER
 from bpforge.tests import AuthTestCase
@@ -278,3 +278,13 @@ class TestUpdateSectionTasks(EsiTaskTestCase):
                 structure_id=STRUCTURE_ID, token_pk=self.token.pk
             )
         mock_retry.assert_not_called()
+
+    @pook.on
+    @patch.object(tasks, "logger")
+    def test_update_structure_esi_should_skip_missing_token(self, mock_logger):
+        # Test Action
+        tasks.update_structure_esi(structure_id=STRUCTURE_ID, token_pk=0)
+
+        # Expected Result
+        mock_logger.warning.assert_called_once()
+        self.assertFalse(Location.objects.filter(location_id=STRUCTURE_ID).exists())
