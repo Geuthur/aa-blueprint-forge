@@ -27,6 +27,7 @@ def _add_character(request, token):
     character = get_object_or_404(EveCharacter, character_id=token.character_id)
     characterowner = Owner.objects.update_or_create(
         user=request.user,
+        corporation=None,
         character=CharacterOwnership.objects.get(
             user=request.user, character=character
         ),
