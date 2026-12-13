@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Update of a character owner whose character ownership was removed failed with `AttributeError`; it now records a token error
+
 ## [2.1.1] - 2026-12-13
 
 ### Fixed

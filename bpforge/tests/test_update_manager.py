@@ -131,3 +131,27 @@ class TestUpdateManagerEsiErrors(AuthTestCase):
                 self.assertTrue(status.error_message.startswith(type(exc).__name__))
                 self.assertIsNotNone(status.last_run_finished_at)
                 self.assertTrue(status.need_update())
+
+
+class TestUpdateManagerOwnerWithoutCharacter(AuthTestCase):
+    """An owner loses its character when Alliance Auth deletes the ownership."""
+
+    def setUp(self):
+        super().setUp()
+        self.owner = OwnerFactory(user=self.user)
+        self.owner.character = None
+        self.owner.save()
+
+    def test_execute_section_should_record_token_error(self):
+        for section in (OwnerUpdateSection.BLUEPRINTS, OwnerUpdateSection.LOCATIONS):
+            with self.subTest(section=section):
+                # Test Action
+                result = self.owner.execute_section(section)
+
+                # Expected Result: a token error, not an AttributeError
+                self.assertTrue(result.has_token_error)
+                status = OwnerUpdateStatus.objects.get(
+                    owner=self.owner, section=section
+                )
+                self.assertTrue(status.has_token_error)
+                self.assertTrue(status.error_message.startswith("TokenError"))
