@@ -118,15 +118,17 @@ class BlueprintManager(AccessManager["BlueprintContext"]):
     def _fetch_blueprint_esi_data(
         self, owner: "OwnerContext", force_refresh: bool = False
     ):
+        # The token first: it raises `TokenError` for an owner without character
+        token = owner.token
         if owner.corporation:
             blueprints = esi.client.Corporation.GetCorporationsCorporationIdBlueprints(
                 corporation_id=owner.corporation.corporation_id,
-                token=owner.token,
+                token=token,
             ).results(use_etag=False, force_refresh=force_refresh)
         else:
             blueprints = esi.client.Character.GetCharactersCharacterIdBlueprints(
                 character_id=owner.character.character.character_id,
-                token=owner.token,
+                token=token,
             ).results(use_etag=False, force_refresh=force_refresh)
 
         self._update_or_create_objs(owner=owner, objs=blueprints)
@@ -245,15 +247,17 @@ class LocationManager(models.Manager["LocationContext"]):
     def _fetch_location_esi_data(
         self, owner: "OwnerContext", force_refresh: bool = False
     ):
+        # The token first: it raises `TokenError` for an owner without character
+        token = owner.token
         if owner.corporation:
             locations = esi.client.Assets.GetCorporationsCorporationIdAssets(
                 corporation_id=owner.corporation.corporation_id,
-                token=owner.token,
+                token=token,
             ).results(use_etag=False, force_refresh=force_refresh)
         else:
             locations = esi.client.Assets.GetCharactersCharacterIdAssets(
                 character_id=owner.character.character.character_id,
-                token=owner.token,
+                token=token,
             ).results(use_etag=False, force_refresh=force_refresh)
 
         self._update_or_create_objs(owner=owner, objs=locations)
