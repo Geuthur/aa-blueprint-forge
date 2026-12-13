@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.1.1] - 2026-12-13
+
 ### Fixed
 
 - Charlink: adding a character failed with `MultipleObjectsReturned` when the same character had also added its corporation
@@ -326,4 +328,5 @@ Section Order:
 [1.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.0.2...v1.1.0 "v1.1.0"
 [2.0.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v1.1.0...v2.0.0 "v2.0.0"
 [2.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.0.0...v2.1.0 "v2.1.0"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...HEAD "In Development"
+[2.1.1]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...v2.1.1 "v2.1.1"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...HEAD "In Development"
