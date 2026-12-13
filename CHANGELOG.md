@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- [FIX] Structure update task skips with a warning when its token was deleted in the meantime instead of failing with `Token.DoesNotExist`
 
 ## [2.1.2] - 2026-12-13
 

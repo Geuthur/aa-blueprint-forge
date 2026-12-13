@@ -149,7 +149,16 @@ def update_locations(self: Task, owner_pk: int, force_refresh: bool = False):
 )
 def update_structure_esi(self: Task, structure_id: int, token_pk: int):
     """Update a structure object from ESI."""
-    token = Token.objects.get(pk=token_pk)
+    # The token can be gone since the task was queued, e.g. deleted by
+    # `require_valid()` after a failed refresh.
+    token = Token.objects.filter(pk=token_pk).first()
+    if token is None:
+        logger.warning(
+            "Token %s for structure %s no longer exists, skipping update.",
+            token_pk,
+            structure_id,
+        )
+        return
     with retry_task_on_esi_error(self):
         Location.objects.structure_update_or_create_esi(
             structure_id=structure_id, token=token
