@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Charlink: adding a character failed with `MultipleObjectsReturned` when the same character had also added its corporation
+
 ## [2.1.0] - 2026-12-09
 
 ### Added
