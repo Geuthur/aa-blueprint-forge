@@ -28,10 +28,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.1.3] - 2026-12-13
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
-- [FIX] Structure update task skips with a warning when its token was deleted in the meantime instead of failing with `Token.DoesNotExist`
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Structure update task skips with a warning when its token was deleted in the meantime instead of failing with `Token.DoesNotExist`
 
 ## [2.1.2] - 2026-12-13
 
@@ -341,4 +343,5 @@ Section Order:
 [2.1.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.0.0...v2.1.0 "v2.1.0"
 [2.1.1]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...v2.1.1 "v2.1.1"
 [2.1.2]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...v2.1.2 "v2.1.2"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.2...HEAD "In Development"
+[2.1.3]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.2...v2.1.3 "v2.1.3"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.3...HEAD "In Development"

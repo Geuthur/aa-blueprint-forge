@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "2.1.2"
+__version__ = "2.1.3"
 __title__ = "Blueprint Forge"
 
 __package_name__ = "aa-blueprint-forge"
