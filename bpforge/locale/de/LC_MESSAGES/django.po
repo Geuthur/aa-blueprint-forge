@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: AA Blueprint Forge\n"
-"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
+"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-"
 "blueprint-forge/\n"
 "POT-Creation-Date: 2026-12-13 15:59+0100\n"
 "PO-Revision-Date: 2026-12-09 22:47+0000\n"
