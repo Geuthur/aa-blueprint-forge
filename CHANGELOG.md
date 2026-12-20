@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Pages fit on phones: they no longer keep a minimum width of 640px
+
 ## [2.2.0] - 2026-12-20
 
 ### Changed
