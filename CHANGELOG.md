@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.2.1] - 2026-12-20
+
 ### Fixed
 
 - Pages fit on phones: they no longer keep a minimum width of 640px
@@ -360,4 +362,5 @@ Section Order:
 [2.1.2]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...v2.1.2 "v2.1.2"
 [2.1.3]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.2...v2.1.3 "v2.1.3"
 [2.2.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.3...v2.2.0 "v2.2.0"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.2.0...HEAD "In Development"
+[2.2.1]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.2.0...v2.2.1 "v2.2.1"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.2.1...HEAD "In Development"
