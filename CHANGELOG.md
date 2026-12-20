@@ -28,6 +28,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.2.0] - 2026-12-20
+
+### Changed
+
+- Frontend: aa-geuthur-react 2.0.1, the language files are revalidated on every page load, so new translations show up without a hard reload
+
 ## [2.1.3] - 2026-12-13
 
 ### Fixed
@@ -344,4 +350,5 @@ Section Order:
 [2.1.1]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.0...v2.1.1 "v2.1.1"
 [2.1.2]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.1...v2.1.2 "v2.1.2"
 [2.1.3]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.2...v2.1.3 "v2.1.3"
-[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.3...HEAD "In Development"
+[2.2.0]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.1.3...v2.2.0 "v2.2.0"
+[in development]: https://github.com/Geuthur/aa-blueprint-forge/compare/v2.2.0...HEAD "In Development"
