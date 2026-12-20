@@ -25,7 +25,7 @@ function Routing() {
           <BrowserRouter>
             <NuqsAdapter>
               <Routes>
-                <Route path={`/${ProjectName}/`} element={<AuthBase />}>
+                <Route path={`/${ProjectName}/`} element={<AuthBase fluidOnSmallScreens />}>
                   <Route index element={<MainPage />} />
                   <Route path="overview/" element={<Navigate to={`/${ProjectName}/`} replace />} />
                   <Route path="my-blueprints/" element={<MyBlueprintsPage />} />
