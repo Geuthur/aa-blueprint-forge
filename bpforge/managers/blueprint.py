@@ -452,8 +452,8 @@ class LocationManager(models.Manager["LocationContext"]):
     def structure_update_or_create_esi(
         self, structure_id: int, token: Token
     ) -> tuple["LocationContext", bool]:
-        # AA Blueprint Forge
         # pylint: disable=import-outside-toplevel
+        # AA Blueprint Forge
         from bpforge.models.blueprint import EveEntity
 
         try:
@@ -498,8 +498,8 @@ class LocationManager(models.Manager["LocationContext"]):
     def _structure_update_or_create_esi(
         self, structure_id: int, token: Token
     ) -> tuple["LocationContext", bool]:
-        # AA Blueprint Forge
         # pylint: disable=import-outside-toplevel, cyclic-import
+        # AA Blueprint Forge
         from bpforge.tasks import update_structure_esi
 
         location, created = self.get_or_create(location_id=structure_id)

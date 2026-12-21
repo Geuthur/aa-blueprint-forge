@@ -4,15 +4,13 @@
 import json
 from http import HTTPStatus
 
-# Third Party
+# Alliance Auth (External Libs)
+from eve_sde.models import ItemGroup, ItemType
 from evesde_factory.allianceauth import (
     EveCharacterFactory,
     EveCorporationInfoFactory,
 )
 from evesde_factory.utils import add_character_to_user
-
-# Alliance Auth (External Libs)
-from eve_sde.models import ItemGroup, ItemType
 
 # AA Blueprint Forge
 from bpforge.models.general import UserSettings

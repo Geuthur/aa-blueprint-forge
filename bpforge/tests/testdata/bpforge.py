@@ -5,15 +5,17 @@ from dataclasses import dataclass
 
 # Third Party
 import factory
+
+# Alliance Auth
+from allianceauth.groupmanagement.models import Group
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import BaseMetaFactory
 from evesde_factory.eve_sde import (
     ItemCategoryFactory,
     ItemGroupFactory,
     ItemTypeFactory,
 )
-
-# Alliance Auth
-from allianceauth.groupmanagement.models import Group
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Blueprint, Location, Owner

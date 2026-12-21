@@ -3,12 +3,12 @@ import json
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory
-from evesde_factory.utils import add_character_to_user
-
 # Django
 from django.urls import reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Owner

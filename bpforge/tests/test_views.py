@@ -2,13 +2,6 @@
 from http import HTTPStatus
 from unittest.mock import Mock, patch
 
-# Third Party
-from evesde_factory.allianceauth import (
-    EveCharacterFactory,
-    EveCorporationInfoFactory,
-    UserFactory,
-)
-
 # Django
 from django.conf import settings
 from django.shortcuts import resolve_url
@@ -16,6 +9,13 @@ from django.urls import reverse
 
 # Alliance Auth
 from allianceauth.eveonline.models import EveCharacter, EveCorporationInfo
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import (
+    EveCharacterFactory,
+    EveCorporationInfoFactory,
+    UserFactory,
+)
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Owner

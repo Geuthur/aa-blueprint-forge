@@ -8,7 +8,6 @@ from unittest.mock import patch
 import pook
 from aiopenapi3 import RequestError
 from celery.exceptions import Retry
-from evesde_factory.utils import add_new_token
 
 # Django
 from django.core.cache import cache
@@ -21,6 +20,9 @@ from esi.exceptions import (
     ESIErrorLimitException,
     HTTPServerError,
 )
+
+# Alliance Auth (External Libs)
+from evesde_factory.utils import add_new_token
 
 # AA Blueprint Forge
 from bpforge import tasks

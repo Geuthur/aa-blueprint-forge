@@ -142,9 +142,7 @@ class ApiEndpoints:
             tags=self.tags,
             summary="Search all public blueprints",
         )
-        def search_public_blueprints(
-            request, q: str = ""
-        ):  # pylint: disable=unused-argument
+        def search_public_blueprints(request, q: str = ""):  # pylint: disable=unused-argument
             query = q.strip()
             if not query:
                 return HTTPStatus.OK, []
@@ -176,9 +174,7 @@ class ApiEndpoints:
             tags=self.tags,
             summary="List blueprints of all public characters of one account",
         )
-        def list_account_blueprints(
-            request, account_id: int
-        ):  # pylint: disable=unused-argument
+        def list_account_blueprints(request, account_id: int):  # pylint: disable=unused-argument
             # Only accounts that combine their catalogs are listed as one
             owners = _grouped_character_owners().filter(user_id=account_id)
             if account_id not in _grouping_user_ids() or not owners.exists():
