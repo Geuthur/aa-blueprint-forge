@@ -1,7 +1,6 @@
 """Hook into Alliance Auth"""
 
 # Django
-# Django
 from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth

@@ -43,14 +43,10 @@ class OwnerUpdateStatusAdminInline(admin.TabularInline):
     def has_add_permission(self, request, obj=None):  # pylint: disable=unused-argument
         return False
 
-    def has_change_permission(
-        self, request, obj=None
-    ):  # pylint: disable=unused-argument
+    def has_change_permission(self, request, obj=None):  # pylint: disable=unused-argument
         return False
 
-    def has_delete_permission(
-        self, request, obj=None
-    ):  # pylint: disable=unused-argument
+    def has_delete_permission(self, request, obj=None):  # pylint: disable=unused-argument
         return False
 
     @admin.display(boolean=True, description=_("Success"))
@@ -191,14 +187,10 @@ class OwnerAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):  # pylint: disable=unused-argument
         return False
 
-    def has_change_permission(
-        self, request, obj=None
-    ):  # pylint: disable=unused-argument
+    def has_change_permission(self, request, obj=None):  # pylint: disable=unused-argument
         return request.user.is_superuser
 
-    def has_delete_permission(
-        self, request, obj=None
-    ):  # pylint: disable=unused-argument
+    def has_delete_permission(self, request, obj=None):  # pylint: disable=unused-argument
         return request.user.is_superuser
 
     def has_module_permission(self, request):

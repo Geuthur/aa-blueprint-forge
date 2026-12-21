@@ -62,7 +62,6 @@ class OwnerPublicType(models.TextChoices):
 
 
 class Owner(UpdateManagerMixin, models.Model):
-
     update_section_class = OwnerUpdateSection
     update_status_model = OwnerUpdateStatus
 

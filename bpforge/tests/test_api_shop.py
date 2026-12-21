@@ -5,13 +5,6 @@ from http import HTTPStatus
 from importlib import import_module
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.allianceauth import (
-    EveAllianceInfoFactory,
-    EveCharacterFactory,
-    EveCorporationInfoFactory,
-)
-
 # Django
 from django.apps import apps as django_apps
 from django.db import connection
@@ -24,6 +17,11 @@ from allianceauth.groupmanagement.models import Group
 
 # Alliance Auth (External Libs)
 from eve_sde.models import ItemGroup, ItemType, SolarSystem
+from evesde_factory.allianceauth import (
+    EveAllianceInfoFactory,
+    EveCharacterFactory,
+    EveCorporationInfoFactory,
+)
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Blueprint

@@ -1,13 +1,13 @@
 """Tests for the order management rules of the General model."""
 
-# Third Party
+# Django
+from django.contrib.auth.models import AnonymousUser
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import (
     EveCharacterFactory,
     EveCorporationInfoFactory,
 )
-
-# Django
-from django.contrib.auth.models import AnonymousUser
 
 # AA Blueprint Forge
 from bpforge.models.general import General, GeneralNotificationSettings

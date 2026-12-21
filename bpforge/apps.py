@@ -16,6 +16,6 @@ class BlueprintForgeConfig(AppConfig):
     verbose_name = f"Blueprint Forge v{__version__}"
 
     def ready(self):
-        # AA Blueprint Forge
         # pylint: disable=import-outside-toplevel, unused-import
+        # AA Blueprint Forge
         import bpforge.signals

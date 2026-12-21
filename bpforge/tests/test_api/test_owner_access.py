@@ -5,7 +5,7 @@ import json
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import UserFactory
 from evesde_factory.eve_sde import ItemTypeFactory
 

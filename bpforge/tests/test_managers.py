@@ -5,15 +5,17 @@ from unittest.mock import patch
 
 # Third Party
 import pook
+
+# Django
+from django.db import IntegrityError
+
+# Alliance Auth (External Libs)
 from evesde_factory.eve_sde import (
     ItemTypeFactory,
     NPCStationFactory,
     SolarSystemFactory,
 )
 from evesde_factory.utils import add_new_token
-
-# Django
-from django.db import IntegrityError
 
 # AA Blueprint Forge
 from bpforge.models.blueprint import Blueprint, Location, Owner
