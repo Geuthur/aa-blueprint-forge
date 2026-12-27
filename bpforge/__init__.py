@@ -5,7 +5,7 @@ __title__ = "Blueprint Forge"
 
 __package_name__ = "aa-blueprint-forge"
 __app_name__ = "bpforge"
-__esi_compatibility_date__ = "2026-08-18"
+__esi_compatibility_date__ = "2026-11-19"
 __app_name_useragent__ = "AA-Blueprint-Forge"
 __github_url__ = f"https://github.com/Geuthur/{__package_name__}"
 
