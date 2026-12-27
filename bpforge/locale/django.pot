@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Blueprint Forge\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-blueprint-forge/\n"
-"POT-Creation-Date: 2026-12-20 17:40+0100\n"
+"POT-Creation-Date: 2026-12-27 19:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,57 +17,57 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: bpforge/admin.py:56
+#: bpforge/admin.py:52
 msgid "Success"
 msgstr ""
 
-#: bpforge/admin.py:60
+#: bpforge/admin.py:56
 msgid "Token OK"
 msgstr ""
 
-#: bpforge/admin.py:123
+#: bpforge/admin.py:119
 msgid "Owner Name"
 msgstr ""
 
-#: bpforge/admin.py:127
+#: bpforge/admin.py:123
 msgid "Type"
 msgstr ""
 
-#: bpforge/admin.py:129 bpforge/thirdparty/charlink_hook.py:164
+#: bpforge/admin.py:125 bpforge/thirdparty/charlink_hook.py:164
 msgid "Corporation"
 msgstr ""
 
-#: bpforge/admin.py:129 bpforge/thirdparty/charlink_hook.py:151
+#: bpforge/admin.py:125 bpforge/thirdparty/charlink_hook.py:151
 msgid "Character"
 msgstr ""
 
-#: bpforge/admin.py:131 bpforge/models/helpers/update_manager.py:97
+#: bpforge/admin.py:127 bpforge/models/helpers/update_manager.py:97
 msgid "Blueprints"
 msgstr ""
 
-#: bpforge/admin.py:135
+#: bpforge/admin.py:131
 msgid "Last Update"
 msgstr ""
 
-#: bpforge/admin.py:143
+#: bpforge/admin.py:139
 msgid "Force update selected owners (bypass cache)"
 msgstr ""
 
-#: bpforge/admin.py:151
+#: bpforge/admin.py:147
 #, python-format
 msgid "Force update queued for %(count)d owner(s)."
 msgstr ""
 
-#: bpforge/admin.py:155
+#: bpforge/admin.py:151
 msgid "Update selected owners (cached)"
 msgstr ""
 
-#: bpforge/admin.py:163
+#: bpforge/admin.py:159
 #, python-format
 msgid "Update queued for %(count)d owner(s)."
 msgstr ""
 
-#: bpforge/admin.py:186
+#: bpforge/admin.py:182
 #, python-format
 msgid "Force update queued for %(name)s."
 msgstr ""
@@ -115,11 +115,11 @@ msgstr ""
 msgid "Permission Denied"
 msgstr ""
 
-#: bpforge/api/blueprints.py:185
+#: bpforge/api/blueprints.py:181
 msgid "Catalog not found."
 msgstr ""
 
-#: bpforge/api/blueprints.py:216
+#: bpforge/api/blueprints.py:212
 msgid "This blueprint catalog is private."
 msgstr ""
 
@@ -234,115 +234,115 @@ msgstr ""
 msgid "Only Copies (BPC)"
 msgstr ""
 
-#: bpforge/models/blueprint.py:71
+#: bpforge/models/blueprint.py:70
 msgid "Owner"
 msgstr ""
 
-#: bpforge/models/blueprint.py:72
+#: bpforge/models/blueprint.py:71
 msgid "Owners"
 msgstr ""
 
-#: bpforge/models/blueprint.py:92
+#: bpforge/models/blueprint.py:91
 msgid "The character that owns this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:105
+#: bpforge/models/blueprint.py:104
 msgid "The corporation that owns this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:110
+#: bpforge/models/blueprint.py:109
 msgid "Whether this owner's blueprints are public."
 msgstr ""
 
-#: bpforge/models/blueprint.py:117
+#: bpforge/models/blueprint.py:116
 msgid "Which types of blueprints are public for this owner."
 msgstr ""
 
-#: bpforge/models/blueprint.py:122
+#: bpforge/models/blueprint.py:121
 msgid "Whether only explicitly selected BPOs are offered."
 msgstr ""
 
-#: bpforge/models/blueprint.py:129
+#: bpforge/models/blueprint.py:128
 msgid "Groups to notify when a new order is created for this owner."
 msgstr ""
 
-#: bpforge/models/blueprint.py:136
+#: bpforge/models/blueprint.py:135
 msgid "Groups to notify when an order status changes for this owner."
 msgstr ""
 
-#: bpforge/models/blueprint.py:263
+#: bpforge/models/blueprint.py:262
 msgid "The Eve ID of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:271
+#: bpforge/models/blueprint.py:270
 msgid "The owner of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:278
+#: bpforge/models/blueprint.py:277
 msgid "The Eve type of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:285
+#: bpforge/models/blueprint.py:284
 msgid "The location of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:289
+#: bpforge/models/blueprint.py:288
 msgid "The flag of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:295
+#: bpforge/models/blueprint.py:294
 msgid "The quantity of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:302
+#: bpforge/models/blueprint.py:301
 msgid "The number of runs for this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:307
+#: bpforge/models/blueprint.py:306
 msgid "The material efficiency of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:313
+#: bpforge/models/blueprint.py:312
 msgid "The time efficiency of this blueprint."
 msgstr ""
 
-#: bpforge/models/blueprint.py:319
+#: bpforge/models/blueprint.py:318
 msgid "Whether this blueprint is offered when selective BPO mode is enabled."
 msgstr ""
 
-#: bpforge/models/blueprint.py:358
+#: bpforge/models/blueprint.py:357
 msgid "The Eve ID of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:363
+#: bpforge/models/blueprint.py:362
 msgid "The name of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:373
+#: bpforge/models/blueprint.py:372
 msgid "The parent location of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:383
+#: bpforge/models/blueprint.py:382
 msgid "The solar system of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:393
+#: bpforge/models/blueprint.py:392
 msgid "The Eve type of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:403
+#: bpforge/models/blueprint.py:402
 msgid "The owner of this location."
 msgstr ""
 
-#: bpforge/models/blueprint.py:438
+#: bpforge/models/blueprint.py:437
 msgid "The Eve ID of this entity."
 msgstr ""
 
-#: bpforge/models/blueprint.py:443
+#: bpforge/models/blueprint.py:442
 msgid "The name of this entity."
 msgstr ""
 
-#: bpforge/models/blueprint.py:448
+#: bpforge/models/blueprint.py:447
 msgid "The category of this entity."
 msgstr ""
 
@@ -538,331 +538,331 @@ msgstr ""
 msgid "Impounded"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:51
+#: bpforge/models/helpers/core.py:52
 msgid "This item was put into a junkyard through reprocessing."
 msgstr ""
 
-#: bpforge/models/helpers/core.py:54
+#: bpforge/models/helpers/core.py:56
 msgid "This item was put into a junkyard through being trashed by its owner."
 msgstr ""
 
-#: bpforge/models/helpers/core.py:56
+#: bpforge/models/helpers/core.py:58
 msgid "Low power slot 1"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:57
+#: bpforge/models/helpers/core.py:59
 msgid "Low power slot 2"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:58
+#: bpforge/models/helpers/core.py:60
 msgid "Low power slot 3"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:59
+#: bpforge/models/helpers/core.py:61
 msgid "Low power slot 4"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:60
+#: bpforge/models/helpers/core.py:62
 msgid "Low power slot 5"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:61
+#: bpforge/models/helpers/core.py:63
 msgid "Low power slot 6"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:62
+#: bpforge/models/helpers/core.py:64
 msgid "Low power slot 7"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:63
+#: bpforge/models/helpers/core.py:65
 msgid "Low power slot 8"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:64
+#: bpforge/models/helpers/core.py:66
 msgid "Locked item, can not be moved unless unlocked"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:65
+#: bpforge/models/helpers/core.py:67
 msgid "Medium power slot 1"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:66
+#: bpforge/models/helpers/core.py:68
 msgid "Medium power slot 2"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:67
+#: bpforge/models/helpers/core.py:69
 msgid "Medium power slot 3"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:68
+#: bpforge/models/helpers/core.py:70
 msgid "Medium power slot 4"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:69
+#: bpforge/models/helpers/core.py:71
 msgid "Medium power slot 5"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:70
+#: bpforge/models/helpers/core.py:72
 msgid "Medium power slot 6"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:71
+#: bpforge/models/helpers/core.py:73
 msgid "Medium power slot 7"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:72
+#: bpforge/models/helpers/core.py:74
 msgid "Medium power slot 8"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:73
+#: bpforge/models/helpers/core.py:75
 msgid "Office Folder"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:74
+#: bpforge/models/helpers/core.py:76
 msgid "Pilot"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:75
+#: bpforge/models/helpers/core.py:77
 msgid "Planet Surface"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:76
+#: bpforge/models/helpers/core.py:78
 msgid "Quafe Bay"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:77
+#: bpforge/models/helpers/core.py:79
 msgid "Quantum Core Room"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:78
+#: bpforge/models/helpers/core.py:80
 msgid "Reward"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:79
+#: bpforge/models/helpers/core.py:81
 msgid "Rig power slot 1"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:80
+#: bpforge/models/helpers/core.py:82
 msgid "Rig power slot 2"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:81
+#: bpforge/models/helpers/core.py:83
 msgid "Rig power slot 3"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:82
+#: bpforge/models/helpers/core.py:84
 msgid "Rig power slot 4"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:83
+#: bpforge/models/helpers/core.py:85
 msgid "Rig power slot 5"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:84
+#: bpforge/models/helpers/core.py:86
 msgid "Rig power slot 6"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:85
+#: bpforge/models/helpers/core.py:87
 msgid "Rig power slot 7"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:86
+#: bpforge/models/helpers/core.py:88
 msgid "Rig power slot 8"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:87
+#: bpforge/models/helpers/core.py:89
 msgid "Secondary Storage"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:88
+#: bpforge/models/helpers/core.py:90
 msgid "Service Slot 0"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:89
+#: bpforge/models/helpers/core.py:91
 msgid "Service Slot 1"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:90
+#: bpforge/models/helpers/core.py:92
 msgid "Service Slot 2"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:91
+#: bpforge/models/helpers/core.py:93
 msgid "Service Slot 3"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:92
+#: bpforge/models/helpers/core.py:94
 msgid "Service Slot 4"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:93
+#: bpforge/models/helpers/core.py:95
 msgid "Service Slot 5"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:94
+#: bpforge/models/helpers/core.py:96
 msgid "Service Slot 6"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:95
+#: bpforge/models/helpers/core.py:97
 msgid "Service Slot 7"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:96
+#: bpforge/models/helpers/core.py:98
 msgid "Ship Hangar"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:97
+#: bpforge/models/helpers/core.py:99
 msgid "Ship Offline"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:98
+#: bpforge/models/helpers/core.py:100
 msgid "Skill"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:99
+#: bpforge/models/helpers/core.py:101
 msgid "Skill In Training"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:100
+#: bpforge/models/helpers/core.py:102
 msgid "Specialized Ammo Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:102
+#: bpforge/models/helpers/core.py:105
 msgid "Specialized Command Center Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:104
+#: bpforge/models/helpers/core.py:107
 msgid "Specialized Fuel Bay"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:105
+#: bpforge/models/helpers/core.py:108
 msgid "Specialized Gas Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:107
+#: bpforge/models/helpers/core.py:111
 msgid "Specialized Industrial Ship Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:110
+#: bpforge/models/helpers/core.py:115
 msgid "Specialized Large Ship Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:112
+#: bpforge/models/helpers/core.py:117
 msgid "Specialized Material Bay"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:114
+#: bpforge/models/helpers/core.py:120
 msgid "Specialized Medium Ship Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:116
+#: bpforge/models/helpers/core.py:122
 msgid "Specialized Mineral Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:117
+#: bpforge/models/helpers/core.py:123
 msgid "Specialized Ore Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:119
+#: bpforge/models/helpers/core.py:126
 msgid "Specialized Planetary Commodities Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:121
+#: bpforge/models/helpers/core.py:128
 msgid "Specialized Salvage Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:122
+#: bpforge/models/helpers/core.py:129
 msgid "Specialized Ship Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:124
+#: bpforge/models/helpers/core.py:132
 msgid "Specialized Small Ship Hold"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:126
+#: bpforge/models/helpers/core.py:134
 msgid "Structure Active"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:127
+#: bpforge/models/helpers/core.py:135
 msgid "Structure Fuel"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:128
+#: bpforge/models/helpers/core.py:136
 msgid "Structure Inactive"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:129
+#: bpforge/models/helpers/core.py:137
 msgid "Structure Offline"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:130
+#: bpforge/models/helpers/core.py:138
 msgid "Sub System Bay"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:131
+#: bpforge/models/helpers/core.py:139
 msgid "Sub System Slot 0"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:132
+#: bpforge/models/helpers/core.py:140
 msgid "Sub System Slot 1"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:133
+#: bpforge/models/helpers/core.py:141
 msgid "Sub System Slot 2"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:134
+#: bpforge/models/helpers/core.py:142
 msgid "Sub System Slot 3"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:135
+#: bpforge/models/helpers/core.py:143
 msgid "Sub System Slot 4"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:136
+#: bpforge/models/helpers/core.py:144
 msgid "Sub System Slot 5"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:137
+#: bpforge/models/helpers/core.py:145
 msgid "Sub System Slot 6"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:138
+#: bpforge/models/helpers/core.py:146
 msgid "Sub System Slot 7"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:139
+#: bpforge/models/helpers/core.py:147
 msgid "Unlocked item, can be moved"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:140
+#: bpforge/models/helpers/core.py:148
 msgid "Wallet"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:141
+#: bpforge/models/helpers/core.py:149
 msgid "Wardrobe"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:142
+#: bpforge/models/helpers/core.py:150
 msgid "undefined"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:154
+#: bpforge/models/helpers/core.py:162
 msgid "Pending"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:155
+#: bpforge/models/helpers/core.py:163
 msgid "Accepted"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:156
+#: bpforge/models/helpers/core.py:164
 msgid "Cancelled"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:157
+#: bpforge/models/helpers/core.py:165
 msgid "Delivered"
 msgstr ""
 
-#: bpforge/models/helpers/core.py:158
+#: bpforge/models/helpers/core.py:166
 msgid "Declined"
 msgstr ""
 
